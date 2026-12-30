@@ -32,12 +32,14 @@ export async function importFontFile(file) {
   }
   const format = fontFormatFromFilename(file.name);
   const rawName = stripExtension(file.name).replace(/[-_]+/g, ' ').trim() || 'Custom Font';
-  const family = rawName.replace(/["'\\]/g, '');
+  const family = rawName.replace(/["'\\;{}<>/\r\n]/g, '').trim() || 'Custom Font';
   const id = createId('font');
   const data = await file.arrayBuffer();
 
-  const record = await putFont({ id, family, filename: file.name, format, data });
+  // Validate and load the font BEFORE persisting to IndexedDB so invalid files are never saved.
+  const record = { id, family, filename: file.name, format, data };
   await registerFontRecord(record);
+  await putFont(record);
   return { id, family, filename: file.name, format };
 }
 

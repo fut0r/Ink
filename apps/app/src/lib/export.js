@@ -46,11 +46,12 @@ export async function exportHtmlDocument(doc, effective) {
     effective,
   });
 
-  // Replace local ink-asset:// URLs after sanitization so arbitrary data: URIs
-  // from user Markdown remain blocked while genuine user assets export cleanly.
+  // Replace exact src="..." matches for local ink-asset:// URLs after sanitization so
+  // arbitrary data: URIs from user Markdown remain blocked while genuine assets export cleanly.
   for (const [ref, dataUrl] of dataUrlMap.entries()) {
     const escapedRef = ref.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-    html = html.replace(new RegExp(escapedRef, 'g'), dataUrl);
+    const attrRe = new RegExp(`(\\ssrc=["'])${escapedRef}(["'])`, 'g');
+    html = html.replace(attrRe, (_, prefix, suffix) => `${prefix}${dataUrl}${suffix}`);
   }
 
   // Note: allow data:image/ in img tags only via post-sanitize substitution above.

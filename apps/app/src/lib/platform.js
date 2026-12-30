@@ -83,9 +83,15 @@ export function resolvePreviewImageUrl(rawSrc, activeDocument = null, convertFil
   if (cached) return cached;
 
   if (isTauri() && convertFileSrcFn && activeDocument?.filePath && !isExternalHttpUrl(rawSrc)) {
-    const isAbs = /^[a-zA-Z]:[\\/]|^\//.test(rawSrc);
+    let decodedSrc = rawSrc;
+    try {
+      decodedSrc = decodeURIComponent(rawSrc);
+    } catch {
+      decodedSrc = rawSrc;
+    }
+    const isAbs = /^[a-zA-Z]:[\\/]|^\//.test(decodedSrc);
     const dir = getDirName(activeDocument.filePath);
-    const full = isAbs ? rawSrc : `${dir}/${rawSrc}`.replace(/\\/g, '/');
+    const full = isAbs ? decodedSrc : `${dir}/${decodedSrc}`.replace(/\\/g, '/');
     return convertFileSrcFn(full);
   }
   return rawSrc;
@@ -318,7 +324,7 @@ export async function renameDesktopDocument(oldPath, newTitle) {
   const safeName = ensureMarkdownExtension(sanitizeFilename(newTitle, 'Untitled'));
   const newPath = dir ? `${dir}/${safeName}` : safeName;
   if (getBaseName(oldPath) === safeName) {
-    return { path: oldPath, name: safeName, modifiedMs: 0 };
+    return { path: oldPath, name: safeName, modifiedMs: null };
   }
   return tauriInvoke('rename_markdown_file', { oldPath, newPath });
 }

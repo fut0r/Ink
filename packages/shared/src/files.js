@@ -49,13 +49,19 @@ export function getDirName(filePath = '') {
   return idx === -1 ? '' : normalized.slice(0, idx);
 }
 
+const WINDOWS_RESERVED_NAME_RE = /^(con|prn|aux|nul|com[1-9]|lpt[1-9])(\..*)?$/i;
+
 export function sanitizeFilename(name = '', fallback = 'untitled') {
   const cleaned = String(name)
     .replace(/[<>:"/\\|?*\u0000-\u001f]/g, '-')
     .replace(/\s+/g, ' ')
     .trim()
     .replace(/^\.+|\.+$/g, '');
-  return cleaned || fallback;
+  if (!cleaned) return fallback;
+  if (WINDOWS_RESERVED_NAME_RE.test(cleaned)) {
+    return `${cleaned}-file`;
+  }
+  return cleaned;
 }
 
 export function buildAssetFolderName(documentPathOrName = 'Untitled.md') {
@@ -94,6 +100,7 @@ export function mimeTypeToImageExt(mimeType = '') {
 export function isSafeUrl(url = '') {
   const trimmed = String(url).trim();
   if (!trimmed) return false;
+  if (trimmed.startsWith('//')) return false;
   if (trimmed.startsWith('#') || trimmed.startsWith('./') || trimmed.startsWith('../')) {
     return true;
   }

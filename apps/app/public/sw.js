@@ -1,11 +1,19 @@
 // Minimal offline cache service worker for the Ink web application.
-const CACHE_NAME = 'ink-app-v1';
+const CACHE_NAME = 'ink-app-v2';
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
     caches
       .open(CACHE_NAME)
-      .then((cache) => cache.addAll(['/', '/index.html', '/favicon.svg', '/manifest.webmanifest']))
+      .then((cache) =>
+        cache.addAll([
+          '/',
+          '/index.html',
+          '/favicon.svg',
+          '/manifest.webmanifest',
+          '/fonts/flux-regular.otf',
+        ])
+      )
   );
   self.skipWaiting();
 });

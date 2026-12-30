@@ -46,6 +46,7 @@
   font-size: 1.45rem;
 }
 
+h1#_top,
 .sl-markdown-content h1,
 .hero h1 {
   font-family: 'Flux', 'Source Serif 4', Georgia, serif;

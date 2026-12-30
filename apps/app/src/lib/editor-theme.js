@@ -1,3 +1,4 @@
+import { EditorSelection } from '@codemirror/state';
 import { EditorView } from '@codemirror/view';
 import { HighlightStyle, syntaxHighlighting } from '@codemirror/language';
 import { tags } from '@lezer/highlight';
@@ -131,10 +132,10 @@ export function wrapSelection(view, before, after = before, placeholder = 'text'
     const insert = `${before}${body}${after}`;
     return {
       changes: { from: range.from, to: range.to, insert },
-      range: {
-        anchor: range.from + before.length,
-        head: range.from + before.length + body.length,
-      },
+      range: EditorSelection.range(
+        range.from + before.length,
+        range.from + before.length + body.length
+      ),
     };
   });
   view.dispatch(state.update(changes, { scrollIntoView: true, userEvent: 'input' }));
@@ -169,7 +170,7 @@ export function insertTextAtCursor(view, text) {
   view.dispatch(
     view.state.update({
       changes: { from, to, insert: text },
-      selection: { anchor: from + text.length },
+      selection: EditorSelection.cursor(from + text.length),
       scrollIntoView: true,
       userEvent: 'input',
     })
@@ -187,7 +188,7 @@ export function insertCodeBlock(view, language = '') {
   view.dispatch(
     state.update({
       changes: { from, to, insert: block },
-      selection: { anchor: from + language.length + 5 },
+      selection: EditorSelection.cursor(from + language.length + 5),
       scrollIntoView: true,
       userEvent: 'input',
     })

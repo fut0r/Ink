@@ -8,6 +8,41 @@ function escapeHtml(text = '') {
     .replace(/"/g, '&quot;');
 }
 
+function safeHex(value, fallback) {
+  return typeof value === 'string' && /^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$/.test(value.trim())
+    ? value.trim()
+    : fallback;
+}
+
+function safeCssFont(value, fallback) {
+  if (typeof value !== 'string') return fallback;
+  const cleaned = value.replace(/[;{}<>\\/\n\r]/g, '').trim();
+  return cleaned || fallback;
+}
+
+function safeCssNum(value, min, max, fallback) {
+  const num = Number(value);
+  if (!Number.isFinite(num)) return fallback;
+  return Math.min(max, Math.max(min, num));
+}
+
+function isDarkHex(hex) {
+  const value = hex.replace('#', '');
+  const full =
+    value.length === 3
+      ? value
+          .split('')
+          .map((c) => c + c)
+          .join('')
+      : value;
+  const num = parseInt(full, 16);
+  const r = ((num >> 16) & 255) / 255;
+  const g = ((num >> 8) & 255) / 255;
+  const b = (num & 255) / 255;
+  const lum = 0.2126 * r + 0.7152 * g + 0.0722 * b;
+  return lum < 0.35;
+}
+
 export function buildStandaloneHtml({
   title = 'Untitled',
   markdown = '',
@@ -15,40 +50,60 @@ export function buildStandaloneHtml({
   resolveImageUrl = null,
 }) {
   const bodyHtml = renderMarkdownSync(markdown, resolveImageUrl ? { resolveImageUrl } : {});
-  const colors = effective?.colors || {
-    background: '#F5F0E6',
-    paper: '#FAF7EF',
-    text: '#29251F',
-    secondaryText: '#71695E',
-    border: '#DED5C5',
-    accent: '#A76B4E',
-    heading: '#1F1B16',
-    codeBackground: '#F0EAE0',
+  const rawColors = effective?.colors || {};
+  const colors = {
+    background: safeHex(rawColors.background, '#F5F0E6'),
+    paper: safeHex(rawColors.paper, '#FAF7EF'),
+    text: safeHex(rawColors.text, '#29251F'),
+    secondaryText: safeHex(rawColors.secondaryText, '#71695E'),
+    border: safeHex(rawColors.border, '#DED5C5'),
+    accent: safeHex(rawColors.accent, '#A76B4E'),
+    heading: safeHex(rawColors.heading, '#1F1B16'),
+    codeBackground: safeHex(rawColors.codeBackground, '#F0EAE0'),
   };
-  const typo = effective?.typography || {
-    bodyFont: "Georgia, 'Times New Roman', serif",
-    headingFont: "Georgia, 'Times New Roman', serif",
-    codeFont: 'ui-monospace, Consolas, monospace',
-    bodyFontSize: 17,
-    bodyFontWeight: 400,
-    bodyLineHeight: 1.72,
-    letterSpacing: 0,
-    paragraphSpacing: 1.05,
-    headingScale: 1,
-    headingWeight: 600,
-    headingSpacing: 1.5,
-    codeFontSize: 14,
-    textAlign: 'left',
+  const rawTypo = effective?.typography || {};
+  const allowedAlign = ['left', 'justify', 'center'];
+  const typo = {
+    bodyFont: safeCssFont(rawTypo.bodyFont, "Georgia, 'Times New Roman', serif"),
+    headingFont: safeCssFont(rawTypo.headingFont, "Georgia, 'Times New Roman', serif"),
+    codeFont: safeCssFont(rawTypo.codeFont, 'ui-monospace, Consolas, monospace'),
+    bodyFontSize: safeCssNum(rawTypo.bodyFontSize, 11, 36, 17),
+    bodyFontWeight: safeCssNum(rawTypo.bodyFontWeight, 300, 800, 400),
+    bodyLineHeight: safeCssNum(rawTypo.bodyLineHeight, 1.1, 3, 1.72),
+    letterSpacing: safeCssNum(rawTypo.letterSpacing, -0.06, 0.2, 0),
+    paragraphSpacing: safeCssNum(rawTypo.paragraphSpacing, 0.2, 3, 1.05),
+    headingScale: safeCssNum(rawTypo.headingScale, 0.7, 1.8, 1),
+    headingWeight: safeCssNum(rawTypo.headingWeight, 300, 900, 600),
+    headingSpacing: safeCssNum(rawTypo.headingSpacing, 0.4, 3, 1.5),
+    codeFontSize: safeCssNum(rawTypo.codeFontSize, 10, 28, 14),
+    textAlign: allowedAlign.includes(rawTypo.textAlign) ? rawTypo.textAlign : 'left',
   };
-  const layout = effective?.layout || {
-    pageWidth: 760,
-    paddingY: 52,
-    paddingX: 56,
+  const rawLayout = effective?.layout || {};
+  const layout = {
+    pageWidth: safeCssNum(rawLayout.pageWidth, 400, 1600, 760),
+    paddingY: safeCssNum(rawLayout.paddingY, 12, 160, 52),
+    paddingX: safeCssNum(rawLayout.paddingX, 12, 160, 56),
   };
-  const paper = effective?.paper || {
-    borderWidth: 1,
-    borderRadius: 3,
+  const rawPaper = effective?.paper || {};
+  const paper = {
+    borderWidth: safeCssNum(rawPaper.borderWidth, 0, 4, 1),
+    borderRadius: safeCssNum(rawPaper.borderRadius, 0, 16, 3),
+    opacity: safeCssNum(rawPaper.opacity, 0.5, 1, 1),
   };
+  const dark = effective?.scheme ? effective.scheme === 'dark' : isDarkHex(colors.paper);
+  const hljsCss = dark
+    ? `.hljs-keyword, .hljs-selector-tag { color: #d99b7c; }
+    .hljs-string, .hljs-attr, .hljs-addition { color: #9fc09e; }
+    .hljs-comment, .hljs-quote { color: var(--ink-text-muted); font-style: italic; }
+    .hljs-number, .hljs-literal, .hljs-symbol { color: #dcb47b; }
+    .hljs-title, .hljs-section, .hljs-function { color: #9cb2d1; }
+    .hljs-deletion { color: #d98377; }`
+    : `.hljs-keyword, .hljs-selector-tag { color: #8c4f37; }
+    .hljs-string, .hljs-attr, .hljs-addition { color: #416546; }
+    .hljs-comment, .hljs-quote { color: var(--ink-text-muted); font-style: italic; }
+    .hljs-number, .hljs-literal, .hljs-symbol { color: #8a5620; }
+    .hljs-title, .hljs-section, .hljs-function { color: #465878; }
+    .hljs-deletion { color: #9b372b; }`;
 
   return `<!doctype html>
 <html lang="en">
@@ -93,6 +148,7 @@ export function buildStandaloneHtml({
       margin: 0 auto;
       padding: ${layout.paddingY}px ${layout.paddingX}px;
       background: var(--ink-paper);
+      opacity: ${paper.opacity};
       border: ${paper.borderWidth}px solid var(--ink-border);
       border-radius: ${paper.borderRadius}px;
       font-size: var(--ink-body-font-size);
@@ -152,14 +208,10 @@ export function buildStandaloneHtml({
     figure.ink-figure[data-align='right'] { text-align: right; }
     figcaption { font-size: 0.88em; color: var(--ink-text-muted); margin-top: 0.5em; }
     ul.contains-task-list { list-style: none; padding-left: 0.2em; }
-    .hljs-keyword, .hljs-selector-tag { color: #8c4f37; }
-    .hljs-string, .hljs-attr { color: #4a6b4e; }
-    .hljs-comment { color: var(--ink-text-muted); font-style: italic; }
-    .hljs-number, .hljs-literal { color: #8f5b28; }
-    .hljs-title, .hljs-function { color: #4f5f7a; }
+    ${hljsCss}
     @media print {
       body { background: none; padding: 0; }
-      article.paper { border: none; max-width: none; padding: 0; }
+      article.paper { border: none; max-width: none; padding: 0; opacity: 1; }
     }
   </style>
 </head>

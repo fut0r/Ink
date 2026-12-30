@@ -23,7 +23,10 @@ function openDb() {
       }
     };
     request.onsuccess = () => resolve(request.result);
-    request.onerror = () => reject(request.error || new Error('Failed to open local database.'));
+    request.onerror = () => {
+      dbPromise = null;
+      reject(request.error || new Error('Failed to open local database.'));
+    };
   });
   return dbPromise;
 }

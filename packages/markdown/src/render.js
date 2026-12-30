@@ -200,6 +200,8 @@ export function renderMarkdownSync(source = '', options = {}) {
 
 export function formatMarkdownImage({ src, alt = '', width = null, align = null, caption = '' }) {
   const cleanSrc = String(src || '').trim();
+  const formattedSrc =
+    /[\s()]/.test(cleanSrc) && !/^<.*>$/.test(cleanSrc) ? `<${cleanSrc}>` : cleanSrc;
   const cleanAlt = String(alt || '')
     .replace(/[\r\n\]]/g, ' ')
     .trim();
@@ -217,21 +219,23 @@ export function formatMarkdownImage({ src, alt = '', width = null, align = null,
     metaParts.push(`caption=${String(caption).replace(/"/g, "'").replace(/\|/g, ' ')}`);
   }
   if (metaParts.length === 0) {
-    return `![${cleanAlt}](${cleanSrc})`;
+    return `![${cleanAlt}](${formattedSrc})`;
   }
   if (metaParts.length === 1 && metaParts[0].startsWith('caption=')) {
-    return `![${cleanAlt}](${cleanSrc} "${metaParts[0].slice(8)}")`;
+    return `![${cleanAlt}](${formattedSrc} "${metaParts[0].slice(8)}")`;
   }
-  return `![${cleanAlt}](${cleanSrc} "${metaParts.join('|')}")`;
+  return `![${cleanAlt}](${formattedSrc} "${metaParts.join('|')}")`;
 }
 
 export function extractAssetRefs(markdown = '') {
   const refs = new Set();
-  const re = /!\[[^\]]*\]\(([^)\s"]+)(?:\s+"[^"]*")?\)/g;
-  let match;
-  while ((match = re.exec(String(markdown))) !== null) {
-    const src = match[1];
-    if (src) refs.add(src);
-  }
+  const source = String(markdown ?? '');
+  if (!source) return [];
+  const tree = unified().use(remarkParse).use(remarkGfm).parse(source);
+  walk(tree, (node) => {
+    if (node.type === 'image' && typeof node.url === 'string' && node.url.trim()) {
+      refs.add(node.url.trim());
+    }
+  });
   return Array.from(refs);
 }

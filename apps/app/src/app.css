@@ -1029,6 +1029,40 @@ textarea:focus-visible,
   .ink-paper-sheet {
     padding: 28px 22px;
   }
+
+  .ink-topbar {
+    gap: 6px;
+    padding: 0 6px;
+  }
+
+  .ink-topbar-left,
+  .ink-topbar-right {
+    gap: 2px;
+  }
+
+  .ink-topbar-divider {
+    margin: 0 2px;
+  }
+
+  .ink-topbar .ink-icon-btn {
+    min-width: 28px;
+    height: 28px;
+    padding: 0 5px;
+  }
+
+  .ink-segmented button {
+    padding: 0 6px;
+  }
+}
+
+@media (max-width: 520px) {
+  .ink-topbar .ink-wordmark {
+    display: none;
+  }
+
+  .ink-topbar-center {
+    display: none;
+  }
 }
 
 /* Reduced Motion */

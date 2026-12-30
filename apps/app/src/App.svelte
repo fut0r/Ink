@@ -28,6 +28,7 @@
   import {
     isTauri,
     ensureAssetUrl,
+    getCachedAssetUrl,
     resolvePreviewImageUrl,
     getTauriConvertFileSrc,
     openMarkdownDialog,
@@ -136,10 +137,10 @@
   $effect(() => {
     if (!activeDoc) return;
     const refs = extractAssetRefs(activeDoc.content || '');
-    const inkRefs = refs.filter((r) => /^ink-asset:\/\//i.test(r));
-    if (inkRefs.length === 0) return;
+    const uncachedInkRefs = refs.filter((r) => /^ink-asset:\/\//i.test(r) && !getCachedAssetUrl(r));
+    if (uncachedInkRefs.length === 0) return;
     let cancelled = false;
-    Promise.all(inkRefs.map((ref) => ensureAssetUrl(ref))).then((urls) => {
+    Promise.all(uncachedInkRefs.map((ref) => ensureAssetUrl(ref))).then((urls) => {
       if (!cancelled && urls.some(Boolean)) {
         assetRevision += 1;
       }
@@ -196,17 +197,32 @@
     await setKv('recentFiles', JSON.parse(JSON.stringify(recentFiles)));
   }
 
-  // Auto-save debounced handler respecting globalSettings.editor.autoSaveMs.
-  let autoSaveTimer = null;
+  // Per-document debounced auto-save timers so switching documents never drops pending edits.
+  const autoSaveTimers = Object.create(null);
+  function clearAutoSaveTimer(docId) {
+    const existing = autoSaveTimers[docId];
+    if (existing) {
+      clearTimeout(existing);
+      delete autoSaveTimers[docId];
+    }
+  }
+
   function scheduleAutoSave(docId) {
-    if (autoSaveTimer) clearTimeout(autoSaveTimer);
+    clearAutoSaveTimer(docId);
     const delay = Math.max(400, Number(globalSettings.editor.autoSaveMs) || 900);
-    autoSaveTimer = setTimeout(async () => {
-      autoSaveTimer = null;
+    autoSaveTimers[docId] = setTimeout(async () => {
+      delete autoSaveTimers[docId];
       const doc = documents.find((d) => d.id === docId);
       if (!doc) return;
       await saveDocInternal(doc, { silent: true });
     }, delay);
+  }
+
+  function setStatusIfActive(docId, status, message) {
+    if (docId === activeId) {
+      saveStatus = status;
+      saveMessage = message;
+    }
   }
 
   async function saveDocInternal(
@@ -214,15 +230,19 @@
     { forceSaveAs = false, silent = false, ignoreExternal = false } = {}
   ) {
     if (!doc) return false;
-    saveStatus = 'saving';
-    saveMessage = 'Saving…';
+    clearAutoSaveTimer(doc.id);
+    setStatusIfActive(doc.id, 'saving', 'Saving…');
 
     try {
       if (forceSaveAs || doc.source === 'disk' || doc.source === 'fsa') {
         const result = await saveDocumentToTarget(doc, { forceSaveAs, ignoreExternal });
         if (!result) {
-          saveStatus = dirtyIds.has(doc.id) ? 'dirty' : 'saved';
-          saveMessage = dirtyIds.has(doc.id) ? 'Unsaved changes' : 'Saved locally';
+          const isDirty = dirtyIds.has(doc.id);
+          setStatusIfActive(
+            doc.id,
+            isDirty ? 'dirty' : 'saved',
+            isDirty ? 'Unsaved changes' : 'Saved locally'
+          );
           return false;
         }
         doc.title = result.title || doc.title;
@@ -239,15 +259,13 @@
       }
 
       setDirty(doc.id, false);
-      saveStatus = 'saved';
-      saveMessage = doc.source === 'disk' ? 'Saved to disk' : 'Saved locally';
+      setStatusIfActive(doc.id, 'saved', doc.source === 'disk' ? 'Saved to disk' : 'Saved locally');
       if (!silent) showToast(`Saved ${doc.title}`);
       return true;
     } catch (err) {
       const msg = String(err?.message || err);
       if (msg.includes('EXTERNAL_MODIFICATION')) {
-        saveStatus = 'error';
-        saveMessage = 'Modified externally';
+        setStatusIfActive(doc.id, 'error', 'Modified externally');
         confirmState = {
           open: true,
           title: 'File changed on disk',
@@ -258,8 +276,7 @@
         };
         return false;
       }
-      saveStatus = 'error';
-      saveMessage = 'Save error';
+      setStatusIfActive(doc.id, 'error', 'Save error');
       showToast(msg || 'Failed to save document.', true);
       return false;
     }
@@ -432,6 +449,7 @@
 
   function requestCloseDoc(doc) {
     const performClose = async () => {
+      clearAutoSaveTimer(doc.id);
       documents = documents.filter((d) => d.id !== doc.id);
       await deleteDocument(doc.id);
       setDirty(doc.id, false);
@@ -463,6 +481,7 @@
       confirmLabel: 'Delete',
       danger: true,
       onConfirm: async () => {
+        clearAutoSaveTimer(doc.id);
         documents = documents.filter((d) => d.id !== doc.id);
         await deleteDocument(doc.id);
         setDirty(doc.id, false);
@@ -708,6 +727,18 @@
     const key = event.key.toLowerCase();
 
     if (event.key === 'Escape') {
+      if (
+        event.defaultPrevented ||
+        imageModalOpen ||
+        exportModalOpen ||
+        linkModalOpen ||
+        shortcutsModalOpen ||
+        renameModalOpen ||
+        confirmState.open ||
+        document.querySelector('[role="dialog"]')
+      ) {
+        return;
+      }
       if (customizeOpen) {
         customizeOpen = false;
       } else if (focusMode) {
@@ -827,7 +858,12 @@
       media.removeEventListener('change', updateNarrow);
       window.removeEventListener('beforeunload', handleBeforeUnload);
       window.removeEventListener('focus', checkExternalModificationOnFocus);
-      if (autoSaveTimer) clearTimeout(autoSaveTimer);
+      for (const timer of Object.values(autoSaveTimers)) {
+        clearTimeout(timer);
+      }
+      for (const key of Object.keys(autoSaveTimers)) {
+        delete autoSaveTimers[key];
+      }
       persistPreferencesDebounced.cancel();
       updatePreviewDebounced.cancel();
       revokeCachedAssetUrls();
@@ -844,7 +880,7 @@
   );
 </script>
 
-<svelte:window onkeydown={handleGlobalKeydown} />
+<svelte:window onkeydowncapture={handleGlobalKeydown} />
 
 <div class="ink-shell" class:is-focus={focusMode}>
   <TopBar

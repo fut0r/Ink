@@ -524,6 +524,56 @@
         </div>
 
         <div class="ink-field">
+          <label class="ink-field-label" for="rng-code-size">
+            <span>Code font size</span><span class="ink-field-value">
+              {effective.typography.codeFontSize}px
+            </span>
+          </label>
+          <input
+            id="rng-code-size"
+            class="ink-range"
+            type="range"
+            min="11"
+            max="22"
+            step="1"
+            value={effective.typography.codeFontSize}
+            oninput={(e) => setValue('typography', 'codeFontSize', Number(e.currentTarget.value))}
+          />
+        </div>
+
+        <div class="ink-field">
+          <label class="ink-field-label" for="sel-body-weight">Body font weight</label>
+          <select
+            id="sel-body-weight"
+            class="ink-select"
+            value={effective.typography.bodyFontWeight}
+            onchange={(e) =>
+              setValue('typography', 'bodyFontWeight', Number(e.currentTarget.value))}
+          >
+            <option value={300}>Light (300)</option>
+            <option value={400}>Regular (400)</option>
+            <option value={500}>Medium (500)</option>
+            <option value={600}>Semibold (600)</option>
+            <option value={700}>Bold (700)</option>
+          </select>
+        </div>
+
+        <div class="ink-field">
+          <label class="ink-field-label" for="sel-heading-weight">Heading weight</label>
+          <select
+            id="sel-heading-weight"
+            class="ink-select"
+            value={effective.typography.headingWeight}
+            onchange={(e) => setValue('typography', 'headingWeight', Number(e.currentTarget.value))}
+          >
+            <option value={400}>Regular (400)</option>
+            <option value={500}>Medium (500)</option>
+            <option value={600}>Semibold (600)</option>
+            <option value={700}>Bold (700)</option>
+          </select>
+        </div>
+
+        <div class="ink-field">
           <label class="ink-field-label" for="rng-line-height">
             <span>Line height</span><span class="ink-field-value">
               {effective.typography.bodyLineHeight}
@@ -593,6 +643,24 @@
             step="0.05"
             value={effective.typography.headingScale}
             oninput={(e) => setValue('typography', 'headingScale', Number(e.currentTarget.value))}
+          />
+        </div>
+
+        <div class="ink-field">
+          <label class="ink-field-label" for="rng-heading-spacing">
+            <span>Heading spacing</span><span class="ink-field-value">
+              {effective.typography.headingSpacing}em
+            </span>
+          </label>
+          <input
+            id="rng-heading-spacing"
+            class="ink-range"
+            type="range"
+            min="0.6"
+            max="2.6"
+            step="0.1"
+            value={effective.typography.headingSpacing}
+            oninput={(e) => setValue('typography', 'headingSpacing', Number(e.currentTarget.value))}
           />
         </div>
 
@@ -847,7 +915,7 @@
 
         <div class="ink-field">
           <label class="ink-field-label" for="rng-mar-y">
-            <span>Outer margin</span><span class="ink-field-value">
+            <span>Outer vertical margin</span><span class="ink-field-value">
               {effective.layout.marginY}px
             </span>
           </label>
@@ -860,6 +928,24 @@
             step="4"
             value={effective.layout.marginY}
             oninput={(e) => setValue('layout', 'marginY', Number(e.currentTarget.value))}
+          />
+        </div>
+
+        <div class="ink-field">
+          <label class="ink-field-label" for="rng-mar-x">
+            <span>Outer horizontal margin</span><span class="ink-field-value">
+              {effective.layout.marginX}px
+            </span>
+          </label>
+          <input
+            id="rng-mar-x"
+            class="ink-range"
+            type="range"
+            min="0"
+            max="80"
+            step="4"
+            value={effective.layout.marginX}
+            oninput={(e) => setValue('layout', 'marginX', Number(e.currentTarget.value))}
           />
         </div>
       </Tabs.Content>

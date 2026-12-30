@@ -87,4 +87,61 @@ describe('@ink/markdown', () => {
     expect(html).toContain('<h1>Hello</h1>');
     expect(html).not.toContain('<script>bad()</script>');
   });
+
+  it('wraps image paths containing spaces and ignores image syntax inside code blocks', () => {
+    const snippet = formatMarkdownImage({
+      src: 'My Notes.assets/photo 1.png',
+      alt: 'Desk',
+    });
+    expect(snippet).toBe('![Desk](<My Notes.assets/photo 1.png>)');
+    const html = renderMarkdownSync(snippet);
+    expect(html).toContain('<img src="My%20Notes.assets/photo%201.png" alt="Desk"');
+
+    const md = [
+      '```markdown',
+      '![example](not-real.png)',
+      '```',
+      '',
+      'Inline `![also-not-real](skip.png)`',
+      '',
+      "![single](real-single.png 'caption=hello')",
+      '',
+      '![spaced](<My Notes.assets/photo 1.png>)',
+    ].join('\n');
+    expect(extractAssetRefs(md)).toEqual(['real-single.png', 'My Notes.assets/photo 1.png']);
+  });
+
+  it('sanitizes CSS values and switches highlight colors for dark theme in HTML export', () => {
+    const malicious = {
+      scheme: 'light',
+      typography: {
+        bodyFont: 'serif; } </style><script>alert(1)</script><style> x { font-family: serif',
+      },
+    };
+    const html = buildStandaloneHtml({
+      title: 'Safe',
+      markdown: 'Hello',
+      effective: malicious,
+    });
+    expect(html).not.toContain('<script>alert(1)</script>');
+
+    const darkHtml = buildStandaloneHtml({
+      title: 'Dark',
+      markdown: '```js\nconst n = 1;\n```',
+      effective: {
+        scheme: 'dark',
+        colors: {
+          background: '#191918',
+          paper: '#222220',
+          text: '#F0ECE4',
+          secondaryText: '#B5AEA2',
+          border: '#3A3833',
+          accent: '#C39B79',
+          heading: '#FAF6EE',
+          codeBackground: '#1C1B19',
+        },
+      },
+    });
+    expect(darkHtml).toContain('#d99b7c');
+  });
 });

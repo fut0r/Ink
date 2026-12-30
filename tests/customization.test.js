@@ -54,4 +54,30 @@ describe('@ink/customization', () => {
     const restored = parseSettingsJson(json);
     expect(restored.settings.themeId).toBe('ink-dark');
   });
+
+  it('clamps out-of-range settings and drops invalid imported custom themes', () => {
+    const effective = resolveEffectiveSettings(DEFAULT_GLOBAL_SETTINGS, {
+      typography: {
+        bodyFontSize: -10,
+        bodyFont: 'serif; } </style><script>alert(1)</script>',
+        textAlign: 'invalid',
+      },
+      layout: { pageWidth: 99999, paddingY: -50 },
+    });
+    expect(effective.typography.bodyFontSize).toBe(11);
+    expect(effective.typography.textAlign).toBe('left');
+    expect(effective.typography.bodyFont).not.toContain('</style>');
+    expect(effective.layout.pageWidth).toBe(1600);
+    expect(effective.layout.paddingY).toBe(12);
+
+    const parsed = parseSettingsJson(
+      JSON.stringify({
+        settings: { themeId: 'classic-paper' },
+        customThemes: ['bad', null, { missingName: true }, { id: 'ok', name: 'Quiet Sand' }],
+      })
+    );
+    expect(parsed.customThemes).toHaveLength(1);
+    expect(parsed.customThemes[0].name).toBe('Quiet Sand');
+    expect(parsed.customThemes[0].builtin).toBe(false);
+  });
 });

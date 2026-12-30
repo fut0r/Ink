@@ -32,6 +32,8 @@ describe('@ink/shared', () => {
     expect(ensureMarkdownExtension('   ')).toBe('Untitled.md');
     expect(sanitizeFilename('a/b:c*d?e"f<g>h|i')).toBe('a-b-c-d-e-f-g-h-i');
     expect(sanitizeFilename('...')).toBe('untitled');
+    expect(sanitizeFilename('CON')).toBe('CON-file');
+    expect(sanitizeFilename('nul.md')).toBe('nul.md-file');
     expect(buildAssetFolderName('/docs/Project Notes.md')).toBe('Project Notes.assets');
   });
 
@@ -49,6 +51,7 @@ describe('@ink/shared', () => {
     expect(isSafeUrl('javascript:alert(1)')).toBe(false);
     expect(isSafeUrl('vbscript:msgbox(1)')).toBe(false);
     expect(isSafeUrl('data:text/html,<script>alert(1)</script>')).toBe(false);
+    expect(isSafeUrl('//evil.com/path')).toBe(false);
   });
 
   it('counts words, characters, reading time, and slugs', () => {

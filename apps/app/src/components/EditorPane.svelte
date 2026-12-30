@@ -165,7 +165,10 @@
     view.scrollDOM.addEventListener('scroll', handleScrollerScroll, { passive: true });
     onReady?.({
       insertText: (text) => insertTextAtCursor(view, text),
-      insertLink: (label, url) => insertTextAtCursor(view, `[${label || url}](${url})`),
+      insertLink: (label, url) => {
+        const dest = /[\s()]/.test(url) && !/^<.*>$/.test(url) ? `<${url}>` : url;
+        return insertTextAtCursor(view, `[${label || url}](${dest})`);
+      },
       openSearch: () => view && openSearchPanel(view),
       setScrollRatio: (ratio) => {
         if (!view) return;
@@ -195,6 +198,7 @@
       lastDocId = nextId;
       suppressChange = true;
       view.setState(EditorState.create({ doc: nextContent, extensions: buildExtensions() }));
+      view.scrollDOM.removeEventListener('scroll', handleScrollerScroll);
       view.scrollDOM.addEventListener('scroll', handleScrollerScroll, { passive: true });
       suppressChange = false;
     } else if (nextContent !== currentText) {

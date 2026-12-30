@@ -53,22 +53,28 @@
 
     // Handle broken images gracefully with a quiet paper placeholder
     for (const img of proseEl.querySelectorAll('img')) {
-      img.addEventListener(
-        'error',
-        () => {
-          const placeholder = document.createElement('span');
-          placeholder.className = 'ink-broken-image';
-          placeholder.setAttribute('role', 'img');
-          const alt = img.getAttribute('alt') || 'Image unavailable';
-          placeholder.textContent = `Image unavailable: ${alt}`;
-          img.replaceWith(placeholder);
-        },
-        { once: true }
-      );
+      if (img.dataset.inkBound) continue;
+      img.dataset.inkBound = '1';
+      const replaceBroken = () => {
+        if (!img.parentNode) return;
+        const placeholder = document.createElement('span');
+        placeholder.className = 'ink-broken-image';
+        placeholder.setAttribute('role', 'img');
+        const alt = img.getAttribute('alt') || 'Image unavailable';
+        placeholder.textContent = `Image unavailable: ${alt}`;
+        img.replaceWith(placeholder);
+      };
+      if (img.complete && img.naturalWidth === 0) {
+        replaceBroken();
+      } else {
+        img.addEventListener('error', replaceBroken, { once: true });
+      }
     }
 
     // Route external link clicks safely (Tauri opener on desktop, safe tab on web)
     for (const link of proseEl.querySelectorAll('a[href]')) {
+      if (link.dataset.inkBound) continue;
+      link.dataset.inkBound = '1';
       const href = link.getAttribute('href') || '';
       if (/^(https?:|mailto:)/i.test(href)) {
         link.addEventListener('click', (event) => {

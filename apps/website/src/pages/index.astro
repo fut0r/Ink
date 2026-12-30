@@ -694,6 +694,7 @@ const releaseUrl = `${BRAND.repoUrl}/releases/tag/v${BRAND.version}`;
         el.appendChild(frag);
       }
 
+      const heroFades = Array.from(document.querySelectorAll('.ink-hero-fade'));
       const revealTargets = Array.from(
         document.querySelectorAll('.ink-reveal, .ink-slide-start, .ink-slide-end')
       );
@@ -702,6 +703,7 @@ const releaseUrl = `${BRAND.repoUrl}/releases/tag/v${BRAND.version}`;
 
       function revealAllImmediately() {
         root.classList.remove('ink-motion-ready');
+        heroFades.forEach((el) => el.classList.add('is-in-view'));
         revealTargets.forEach((el) => el.classList.add('is-in-view'));
         sectionSplits.forEach((el) => el.classList.add('is-in-view'));
         heroSplits.forEach((el) => el.classList.add('is-in-view'));
@@ -715,6 +717,7 @@ const releaseUrl = `${BRAND.repoUrl}/releases/tag/v${BRAND.version}`;
       heroSplits.forEach(splitIntoWords);
       sectionSplits.forEach(splitIntoWords);
       requestAnimationFrame(() => {
+        heroFades.forEach((el) => el.classList.add('is-in-view'));
         heroSplits.forEach((el) => el.classList.add('is-in-view'));
       });
 

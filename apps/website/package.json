@@ -1,0 +1,20 @@
+{
+  "name": "@ink/website",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "license": "GPL-3.0-only",
+  "scripts": {
+    "dev": "astro dev --port 4321",
+    "build": "astro build",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "@fontsource/inter": "^6.0.1",
+    "@fontsource/jetbrains-mono": "^6.0.1",
+    "@fontsource/source-serif-4": "^6.0.2",
+    "@ink/shared": "1.0.0",
+    "@ink/themes": "1.0.0",
+    "astro": "^7.5.5"
+  }
+}

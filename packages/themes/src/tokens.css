@@ -1,0 +1,99 @@
+/* Ink shared design tokens — single source of truth for app, website, and docs */
+
+@font-face {
+  font-family: 'Flux';
+  src: url('/fonts/flux-regular.otf') format('opentype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  /* Classic Paper (Default) */
+  --ink-bg: #f5f0e6;
+  --ink-paper: #faf7ef;
+  --ink-surface: #ede5d6;
+  --ink-text: #29251f;
+  --ink-text-muted: #71695e;
+  --ink-border: #ded5c5;
+  --ink-accent: #a76b4e;
+  --ink-heading: #1f1b16;
+  --ink-code-bg: #f0eae0;
+  --ink-danger: #9f3e32;
+  --ink-success: #4a6b4e;
+
+  /* Typography */
+  --ink-font-brand: 'Flux', 'Source Serif 4', Georgia, serif;
+  --ink-font-ui: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --ink-font-editor: 'JetBrains Mono', ui-monospace, 'Cascadia Code', monospace;
+  --ink-font-body: 'Source Serif 4', Georgia, 'Times New Roman', serif;
+  --ink-font-heading: 'Source Serif 4', Georgia, 'Times New Roman', serif;
+  --ink-font-code: 'JetBrains Mono', ui-monospace, 'Cascadia Code', monospace;
+
+  /* Writing defaults */
+  --ink-editor-font-size: 15px;
+  --ink-editor-line-height: 1.7;
+  --ink-body-font-size: 17px;
+  --ink-body-font-weight: 400;
+  --ink-body-line-height: 1.72;
+  --ink-body-letter-spacing: 0em;
+  --ink-paragraph-spacing: 1.05em;
+  --ink-heading-scale: 1;
+  --ink-heading-weight: 600;
+  --ink-heading-spacing: 1.5em;
+  --ink-code-font-size: 14px;
+  --ink-text-align: left;
+
+  /* Paper & Layout defaults */
+  --ink-paper-opacity: 1;
+  --ink-paper-border-width: 1px;
+  --ink-paper-radius: 3px;
+  --ink-paper-shadow: 0 2px 14px rgba(41, 37, 31, 0.06), 0 1px 2px rgba(41, 37, 31, 0.04);
+  --ink-paper-width: 760px;
+  --ink-paper-page-height: 1056px;
+  --ink-paper-margin-y: 36px;
+  --ink-paper-margin-x: 28px;
+  --ink-paper-padding-y: 52px;
+  --ink-paper-padding-x: 56px;
+  --ink-texture-opacity: 0.25;
+
+  /* Chrome sizing */
+  --ink-topbar-height: 48px;
+  --ink-statusbar-height: 30px;
+  --ink-sidebar-width: 248px;
+  --ink-radius-sm: 4px;
+  --ink-radius-md: 6px;
+  --ink-radius-lg: 8px;
+
+  /* Transitions */
+  --ink-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --ink-duration: 160ms;
+}
+
+[data-theme='aged-paper'] {
+  --ink-bg: #e9ddc5;
+  --ink-paper: #f0e4ce;
+  --ink-surface: #e0d2b6;
+  --ink-text: #3c3023;
+  --ink-text-muted: #6f5d46;
+  --ink-border: #d4c3a5;
+  --ink-accent: #936b45;
+  --ink-heading: #2c2217;
+  --ink-code-bg: #e7d8be;
+  --ink-paper-shadow: 0 4px 18px rgba(60, 48, 35, 0.1), 0 1px 3px rgba(60, 48, 35, 0.06);
+}
+
+[data-theme='ink-dark'] {
+  --ink-bg: #191918;
+  --ink-paper: #222220;
+  --ink-surface: #2c2b28;
+  --ink-text: #f0ece4;
+  --ink-text-muted: #b5aea2;
+  --ink-border: #3a3833;
+  --ink-accent: #c39b79;
+  --ink-heading: #faf6ee;
+  --ink-code-bg: #1c1b19;
+  --ink-danger: #d47b6f;
+  --ink-success: #8bb08d;
+  --ink-paper-shadow: 0 8px 28px rgba(0, 0, 0, 0.38), 0 1px 2px rgba(0, 0, 0, 0.3);
+}

@@ -1,0 +1,96 @@
+---
+import '../styles/imports.js';
+import '../styles/site.css';
+import { BRAND } from '@ink/shared';
+
+const {
+  title = `${BRAND.name} — ${BRAND.tagline}`,
+  description = 'An open-source, local-first, paper-inspired Markdown writing application.',
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="en" data-theme="classic-paper" data-scheme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content={description} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content="/og-image.png" />
+    <meta property="og:type" content="website" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>{title}</title>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container nav-inner">
+        <a href="#top" class="brand-link" aria-label="Ink home">
+          <img src="/ink-icon.svg" alt="" width="24" height="24" class="brand-icon-light" />
+          <span class="brand-wordmark">Ink<span class="brand-dot">.</span></span>
+        </a>
+
+        <nav class="nav-links" aria-label="Primary navigation">
+          <a href="#features" class="nav-hide-sm">Features</a>
+          <a href="#preview" class="nav-hide-sm">Themes</a>
+          <a href="#download">Download</a>
+          <a href="/docs/">Documentation</a>
+          <a href={BRAND.repoUrl} target="_blank" rel="noopener noreferrer" class="nav-hide-sm">GitHub</a>
+          <button type="button" class="theme-btn" id="theme-toggle" aria-label="Switch paper theme">
+            Classic Paper
+          </button>
+        </nav>
+      </div>
+    </header>
+
+    <main id="top">
+      <slot />
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div>
+          <strong style="color: var(--ink-heading); font-family: var(--ink-font-brand); font-weight: 400; font-size: 18px;">
+            Ink<span style="color: var(--ink-accent);">.</span>
+          </strong>
+          <span style="margin-left: 8px;">v{BRAND.version} · {BRAND.secondaryTagline}</span>
+        </div>
+        <div class="footer-links">
+          <a href={BRAND.repoUrl} target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a href="/docs/">Documentation</a>
+          <a href={`${BRAND.repoUrl}/blob/main/LICENSE`} target="_blank" rel="noopener noreferrer">GPL-3.0 License</a>
+          <a href={`${BRAND.repoUrl}/blob/main/CONTRIBUTING.md`} target="_blank" rel="noopener noreferrer">Contributing</a>
+          <a href="/docs/privacy/">Privacy</a>
+        </div>
+      </div>
+    </footer>
+
+    <script is:inline>
+      const order = [
+        { id: 'classic-paper', scheme: 'light', label: 'Classic Paper' },
+        { id: 'aged-paper', scheme: 'light', label: 'Aged Paper' },
+        { id: 'ink-dark', scheme: 'dark', label: 'Ink Dark' },
+      ];
+      const saved = localStorage.getItem('ink-site-theme');
+      let idx = Math.max(0, order.findIndex((t) => t.id === saved));
+      const root = document.documentElement;
+      const btn = document.getElementById('theme-toggle');
+      const icon = document.querySelector('.brand-icon-light');
+
+      function apply(i) {
+        const t = order[i];
+        root.setAttribute('data-theme', t.id);
+        root.setAttribute('data-scheme', t.scheme);
+        if (btn) btn.textContent = t.label;
+        if (icon) icon.setAttribute('src', t.scheme === 'dark' ? '/ink-mono-light.svg' : '/ink-icon.svg');
+        localStorage.setItem('ink-site-theme', t.id);
+      }
+
+      apply(idx);
+      btn?.addEventListener('click', () => {
+        idx = (idx + 1) % order.length;
+        apply(idx);
+      });
+    </script>
+  </body>
+</html>

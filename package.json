@@ -1,0 +1,39 @@
+{
+  "name": "ink",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "A quiet place for your thoughts. Open-source, local-first Markdown editor.",
+  "license": "GPL-3.0-only",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/fut0r/Ink.git"
+  },
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "dev": "npm --workspace=@ink/app run dev",
+    "dev:desktop": "npm --workspace=@ink/desktop run dev",
+    "dev:website": "npm --workspace=@ink/website run dev",
+    "dev:docs": "npm --workspace=@ink/docs run dev",
+    "build": "npm --workspace=@ink/app run build && npm --workspace=@ink/website run build && npm --workspace=@ink/docs run build",
+    "build:app": "npm --workspace=@ink/app run build",
+    "build:desktop": "npm --workspace=@ink/desktop run build",
+    "build:website": "npm --workspace=@ink/website run build",
+    "build:docs": "npm --workspace=@ink/docs run build",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
+  },
+  "devDependencies": {
+    "eslint": "^10.17.0",
+    "eslint-plugin-svelte": "^3.24.1",
+    "prettier": "^3.10.3",
+    "prettier-plugin-svelte": "^4.2.0",
+    "vitest": "^5.1.2"
+  }
+}

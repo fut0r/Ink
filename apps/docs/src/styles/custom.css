@@ -1,0 +1,53 @@
+@font-face {
+  font-family: 'Flux';
+  src: url('/fonts/flux-regular.otf') format('opentype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --sl-color-accent-low: #efe5d8;
+  --sl-color-accent: #a76b4e;
+  --sl-color-accent-high: #5a3826;
+  --sl-color-white: #29251f;
+  --sl-color-gray-1: #3b352d;
+  --sl-color-gray-2: #574f45;
+  --sl-color-gray-3: #71695e;
+  --sl-color-gray-4: #a59b8c;
+  --sl-color-gray-5: #ded5c5;
+  --sl-color-gray-6: #ede5d6;
+  --sl-color-black: #faf7ef;
+  --sl-color-bg: #f5f0e6;
+  --sl-color-bg-nav: #ede5d6;
+  --sl-color-bg-sidebar: #ede5d6;
+}
+
+:root[data-theme='dark'] {
+  --sl-color-accent-low: #3a2d22;
+  --sl-color-accent: #c39b79;
+  --sl-color-accent-high: #ebd5be;
+  --sl-color-white: #f0ece4;
+  --sl-color-gray-1: #ddd6ca;
+  --sl-color-gray-2: #b5aea2;
+  --sl-color-gray-3: #8a8378;
+  --sl-color-gray-4: #5a564f;
+  --sl-color-gray-5: #3a3833;
+  --sl-color-gray-6: #2c2b28;
+  --sl-color-black: #191918;
+  --sl-color-bg: #191918;
+  --sl-color-bg-nav: #222220;
+  --sl-color-bg-sidebar: #222220;
+}
+
+.site-title {
+  font-family: 'Flux', 'Source Serif 4', Georgia, serif;
+  font-weight: 400;
+  font-size: 1.45rem;
+}
+
+.sl-markdown-content h1,
+.hero h1 {
+  font-family: 'Flux', 'Source Serif 4', Georgia, serif;
+  font-weight: 400;
+}

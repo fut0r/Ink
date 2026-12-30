@@ -1,0 +1,10 @@
+node_modules
+dist
+build
+.astro
+apps/desktop/src-tauri/target
+package-lock.json
+LICENSE
+*.min.js
+*.min.css
+assets/screenshots

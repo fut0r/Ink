@@ -1,0 +1,185 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { BRAND } from '@ink/shared';
+---
+
+<Layout>
+  <section class="hero">
+    <div class="container">
+      <h1 class="hero-wordmark">{BRAND.wordmark}</h1>
+      <p class="hero-tagline">{BRAND.tagline}</p>
+      <p class="hero-subtitle">
+        A minimal, local-first Markdown editor designed around the calm clarity of writing on paper.
+      </p>
+
+      <div class="hero-actions">
+        <a href="#download" class="btn btn-primary">Download Ink</a>
+        <a href="#features" class="btn">Explore Features</a>
+      </div>
+
+      <figure class="shot-frame" style="margin: 0;">
+        <img
+          src="/screenshots/classic-paper.png"
+          alt="Ink editor open in Classic Paper theme showing Markdown source alongside the rendered paper preview"
+          width="1280"
+          height="800"
+        />
+      </figure>
+    </div>
+  </section>
+
+  <section class="section" id="preview">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">Paper built for reading and writing.</h2>
+        <p class="section-lead">
+          Switch instantly between Classic Paper, Aged Paper, and Ink Dark — or design your own reusable themes.
+        </p>
+      </div>
+
+      <div class="theme-tabs" role="group" aria-label="Preview theme screenshots">
+        <button type="button" class="theme-tab" data-shot="/screenshots/classic-paper.png" data-alt="Ink editor in Classic Paper theme" aria-pressed="true">
+          Classic Paper
+        </button>
+        <button type="button" class="theme-tab" data-shot="/screenshots/aged-paper.png" data-alt="Ink editor in Aged Paper theme" aria-pressed="false">
+          Aged Paper
+        </button>
+        <button type="button" class="theme-tab" data-shot="/screenshots/ink-dark.png" data-alt="Ink editor in Ink Dark theme" aria-pressed="false">
+          Ink Dark
+        </button>
+        <button type="button" class="theme-tab" data-shot="/screenshots/customization.png" data-alt="Ink editor with the page customization drawer open" aria-pressed="false">
+          Page Customization
+        </button>
+      </div>
+
+      <figure class="shot-frame" style="margin: 0;">
+        <img
+          id="gallery-image"
+          src="/screenshots/classic-paper.png"
+          alt="Ink editor in Classic Paper theme"
+          width="1280"
+          height="800"
+        />
+      </figure>
+    </div>
+  </section>
+
+  <section class="section" id="features">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">Simple by default. Capable when needed.</h2>
+        <p class="section-lead">
+          Ordinary Markdown files, live sanitized preview, tactile page controls, and nothing that phones home.
+        </p>
+      </div>
+
+      <div class="features-grid">
+        <article class="feature-item">
+          <h3>Distraction-free writing</h3>
+          <p>Built on CodeMirror 6 with Write, Split, and Read modes plus a quiet focus mode that fades the toolbar.</p>
+        </article>
+        <article class="feature-item">
+          <h3>Live Markdown preview</h3>
+          <p>Real-time rendering with Remark, Rehype, GFM tables, task lists, syntax-highlighted code blocks, and strict HTML sanitization.</p>
+        </article>
+        <article class="feature-item">
+          <h3>Custom typography</h3>
+          <p>Choose fonts independently for the interface, editor, preview body, headings, and code — or import local TTF, OTF, and WOFF2 files.</p>
+        </article>
+        <article class="feature-item">
+          <h3>Paper customization</h3>
+          <p>Adjust textures, opacity, margins, page width, shadows, borders, and switch between continuous and paginated layouts.</p>
+        </article>
+        <article class="feature-item">
+          <h3>Images and exports</h3>
+          <p>Insert images by file picker, drag-and-drop, clipboard paste, or URL. Export to Markdown, standalone HTML, or clean print PDF.</p>
+        </article>
+        <article class="feature-item">
+          <h3>Local-first privacy</h3>
+          <p>No accounts, no telemetry, no analytics, and no automatic uploads. Desktop uses plain files; the browser version stores notes in IndexedDB.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="customization">
+    <div class="container custom-split">
+      <div>
+        <h2 class="section-title">Every sheet, shaped to your eye.</h2>
+        <p class="section-lead">
+          Configure global defaults once, or override theme, paper texture, typography, and layout for a single document without affecting the rest.
+        </p>
+        <ul class="spec-list">
+          <li>Cotton grain, laid paper, dot grid, and ruled textures</li>
+          <li>Continuous scrolling or paginated page guides</li>
+          <li>Save, duplicate, rename, import, and export custom themes</li>
+          <li>Independent global and per-document overrides</li>
+        </ul>
+      </div>
+      <figure class="shot-frame" style="margin: 0;">
+        <img
+          src="/screenshots/customization.png"
+          alt="Ink page customization panel open beside a live Markdown preview"
+          width="1280"
+          height="800"
+        />
+      </figure>
+    </div>
+  </section>
+
+  <section class="section" id="download">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">Run Ink where you write.</h2>
+        <p class="section-lead">
+          Ink 1.0.0 source code is available on GitHub. Prebuilt desktop installers are produced by the repository's release workflow once tagged.
+        </p>
+      </div>
+
+      <div class="download-grid">
+        <div class="download-card">
+          <h3>Web Application</h3>
+          <p>Run the full local-first editor directly in your browser using IndexedDB offline storage.</p>
+          <span class="download-meta">npm run build:app</span>
+          <a href={`${BRAND.repoUrl}#running-locally`} target="_blank" rel="noopener noreferrer" class="btn">View setup</a>
+        </div>
+
+        <div class="download-card">
+          <h3>Windows</h3>
+          <p>Tauri 2 desktop package (NSIS installer). Build locally with Rust and MSVC tools or via GitHub Actions.</p>
+          <span class="download-meta">Prebuilt release: pending tag</span>
+          <a href="/docs/building-from-source/" class="btn">Build guide</a>
+        </div>
+
+        <div class="download-card">
+          <h3>macOS</h3>
+          <p>Tauri 2 desktop bundle (DMG / .app). Requires macOS runner with Xcode Command Line Tools to package.</p>
+          <span class="download-meta">Prebuilt release: pending tag</span>
+          <a href="/docs/building-from-source/" class="btn">Build guide</a>
+        </div>
+
+        <div class="download-card">
+          <h3>Linux</h3>
+          <p>Tauri 2 desktop packages (.deb / AppImage). Requires WebKitGTK development libraries to compile.</p>
+          <span class="download-meta">Prebuilt release: pending tag</span>
+          <a href="/docs/building-from-source/" class="btn">Build guide</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script is:inline>
+    const tabs = document.querySelectorAll('.theme-tab');
+    const img = document.getElementById('gallery-image');
+    tabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        tabs.forEach((t) => t.setAttribute('aria-pressed', 'false'));
+        tab.setAttribute('aria-pressed', 'true');
+        if (img) {
+          img.setAttribute('src', tab.getAttribute('data-shot') || '');
+          img.setAttribute('alt', tab.getAttribute('data-alt') || '');
+        }
+      });
+    });
+  </script>
+</Layout>

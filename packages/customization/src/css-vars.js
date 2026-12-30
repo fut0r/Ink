@@ -68,4 +68,7 @@ export function applySettingsToDocument(targetEl, effective) {
   }
   targetEl.dataset.theme = effective.themeId;
   targetEl.dataset.scheme = effective.scheme;
+  targetEl.dataset.compact = effective.editor?.compactMode ? 'true' : 'false';
+  targetEl.dataset.acrylic = effective.editor?.acrylicBlur === false ? 'false' : 'true';
+  targetEl.dataset.ambient = effective.editor?.ambientBackground === false ? 'false' : 'true';
 }

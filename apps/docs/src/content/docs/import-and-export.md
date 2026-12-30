@@ -1,9 +1,19 @@
 ---
 title: Import and Export
-description: Export documents to Markdown, standalone HTML, or PDF.
+description: Export documents to Markdown, standalone HTML, or clean print PDF.
 ---
 
 Open **Export** from the top bar (or press `Ctrl/Cmd + P` for PDF).
+
+![Ink Export Document modal with frosted acrylic backdrop and export format cards](../../assets/screenshots/export-modal.png)
+
+## Format comparison
+
+| Format                        | Best for                                   | Offline local images                                              |
+| :---------------------------- | :----------------------------------------- | :---------------------------------------------------------------- |
+| **Markdown (`.md`)**          | Editing in any Markdown tool, Git, backups | Relative path on desktop; warns about `ink-asset://` browser refs |
+| **Standalone HTML (`.html`)** | Sharing a single styled paper page         | Embedded automatically as data URIs after sanitization            |
+| **PDF / Print**               | Archiving, printing, formal handoffs       | Rendered directly via Ink's clean `@media print` sheet            |
 
 ## Markdown (`.md`)
 
@@ -15,4 +25,4 @@ Exports a clean, self-contained HTML document styled with your current theme col
 
 ## PDF / Print
 
-Opens the system print dialog using Ink's dedicated `@media print` stylesheet, which hides the top bar, sidebar, editor, and status bar and prints only the formatted paper document. Choose **Save as PDF** as your destination printer.
+Opens the system print dialog using Ink's dedicated `@media print` stylesheet, which hides the top bar, sidebar, editor, drawer, scrim, and status bar and prints only the formatted paper document. Choose **Save as PDF** as your destination printer.

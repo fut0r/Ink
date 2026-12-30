@@ -15,3 +15,5 @@ Supported syntax includes:
 - Links, images, undo/redo, and find/replace (`Ctrl/Cmd + F`)
 
 Line numbers, word wrap, spellcheck, tab size, and scroll sync can be configured in **Customize → General / Advanced**.
+
+![Ink split view showing CodeMirror 6 Markdown source alongside live preview](../../assets/screenshots/classic-paper.png)

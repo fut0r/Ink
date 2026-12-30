@@ -3,6 +3,10 @@ title: Keyboard Shortcuts
 description: Quick reference for Ink shortcuts.
 ---
 
+Open the in-app **Keyboard Shortcuts** dialog anytime from the keyboard icon in the top bar.
+
+![Ink Keyboard Shortcuts dialog showing common editor and file shortcuts](../../assets/screenshots/shortcuts-modal.png)
+
 | Shortcut                 | Action                             |
 | :----------------------- | :--------------------------------- |
 | `Ctrl / Cmd + N`         | New document                       |

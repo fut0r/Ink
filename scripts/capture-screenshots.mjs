@@ -11,6 +11,7 @@ const shotDirs = [
   path.join(rootDir, 'assets', 'screenshots'),
   path.join(rootDir, 'apps', 'website', 'public', 'screenshots'),
   path.join(rootDir, 'apps', 'docs', 'public', 'screenshots'),
+  path.join(rootDir, 'apps', 'docs', 'src', 'assets', 'screenshots'),
 ];
 
 const MIME = {
@@ -178,20 +179,109 @@ async function main() {
     // 1. Classic Paper (default)
     await capture('classic-paper');
 
+    // Verify writing content NEVER has backdrop-filter blur
+    const blurAudit = await evalJs(`(() => {
+      const check = (sel) => {
+        const el = document.querySelector(sel);
+        if (!el) return null;
+        const cs = getComputedStyle(el);
+        return { selector: sel, backdropFilter: cs.backdropFilter, filter: cs.filter };
+      };
+      return {
+        topbar: check('.ink-topbar'),
+        sidebar: check('.ink-sidebar'),
+        paper: check('.ink-paper-sheet'),
+        prose: check('.ink-prose'),
+        editor: check('.cm-editor'),
+        compact: document.documentElement.dataset.compact,
+        acrylic: document.documentElement.dataset.acrylic,
+        ambient: document.documentElement.dataset.ambient,
+      };
+    })()`);
+    console.log('Visual effects audit:', JSON.stringify(blurAudit, null, 2));
+    if (
+      (blurAudit.paper && blurAudit.paper.backdropFilter !== 'none') ||
+      (blurAudit.prose && blurAudit.prose.backdropFilter !== 'none') ||
+      (blurAudit.editor && blurAudit.editor.backdropFilter !== 'none')
+    ) {
+      throw new Error('Blur filter detected on writing content surface!');
+    }
+
     // 2. Aged Paper (click theme cycle button once)
     await evalJs(`document.querySelector('button[aria-label^="Switch theme"]')?.click()`);
+    await sleep(360);
     await capture('aged-paper');
 
     // 3. Ink Dark (click theme cycle button again)
     await evalJs(`document.querySelector('button[aria-label^="Switch theme"]')?.click()`);
+    await sleep(360);
     await capture('ink-dark');
 
-    // 4. Back to Classic Paper + open Customization panel
+    // 4. Back to Classic Paper + open Customization panel (General tab)
     await evalJs(`document.querySelector('button[aria-label^="Switch theme"]')?.click()`);
+    await sleep(360);
     await evalJs(`document.querySelector('button[aria-label="Page customization"]')?.click()`);
+    await sleep(300);
     await capture('customization');
 
-    // 5. Verify live editing updates preview & word count AND XSS is blocked
+    // 5. Typography tab inside Customization panel
+    await evalJs(`(() => {
+      const tabs = Array.from(document.querySelectorAll('.ink-tab-trigger'));
+      const typeTab = tabs.find(t => t.textContent?.trim() === 'Type');
+      typeTab?.click();
+    })()`);
+    await sleep(260);
+    await capture('typography-tab');
+
+    // Close Customization panel
+    await evalJs(
+      `document.querySelector('button[aria-label="Close customization panel"]')?.click()`
+    );
+    await sleep(300);
+
+    // 6. Compact Mode ON
+    await evalJs(`document.querySelector('button[aria-label="Enable compact mode"]')?.click()`);
+    await sleep(260);
+    const compactOn = await evalJs(`document.documentElement.dataset.compact`);
+    if (compactOn !== 'true') throw new Error('Compact mode toggle failed!');
+    await capture('compact-mode');
+
+    // Restore Compact Mode OFF
+    await evalJs(`document.querySelector('button[aria-label="Disable compact mode"]')?.click()`);
+    await sleep(260);
+
+    // 7. Focus Mode ON
+    await evalJs(`document.querySelector('button[aria-label="Enter focus mode"]')?.click()`);
+    await sleep(320);
+    await capture('focus-mode');
+
+    // Exit Focus Mode
+    await evalJs(`document.querySelector('button[aria-label="Exit focus mode"]')?.click()`);
+    await sleep(320);
+
+    // 8. Export Modal (with subtle acrylic overlay + entrance/exit animation check)
+    await evalJs(`document.querySelector('button[aria-label="Export document"]')?.click()`);
+    await sleep(320);
+    await capture('export-modal');
+    await evalJs(`(() => {
+      const btns = Array.from(document.querySelectorAll('.ink-modal-content button'));
+      btns.find(b => b.textContent?.trim() === 'Close')?.click();
+    })()`);
+    await sleep(300);
+    const modalGone = await evalJs(`!document.querySelector('.ink-modal-content')`);
+    if (!modalGone) throw new Error('Export modal did not unmount cleanly after exit animation!');
+
+    // 9. Keyboard Shortcuts Modal
+    await evalJs(`document.querySelector('button[aria-label="Keyboard shortcuts"]')?.click()`);
+    await sleep(320);
+    await capture('shortcuts-modal');
+    await evalJs(`(() => {
+      const btns = Array.from(document.querySelectorAll('.ink-modal-content button'));
+      btns.find(b => b.textContent?.trim() === 'Done')?.click();
+    })()`);
+    await sleep(300);
+
+    // 10. Verify live preview rendered & XSS blocked
     const xssTest = await evalJs(`(() => {
       const html = document.querySelector('.ink-prose')?.innerHTML || '';
       return { hasScript: html.includes('<script'), hasH1: html.includes('Welcome to Ink') };

@@ -151,7 +151,20 @@
   });
 
   // Apply computed CSS variables and theme immediately whenever settings change.
+  let lastAppliedThemeId = null;
+  let themeSwitchTimer = null;
+
   $effect(() => {
+    const prevTheme = lastAppliedThemeId;
+    const nextTheme = effective.themeId;
+    if (prevTheme && prevTheme !== nextTheme) {
+      document.documentElement.classList.add('is-theme-switching');
+      if (themeSwitchTimer) clearTimeout(themeSwitchTimer);
+      themeSwitchTimer = setTimeout(() => {
+        document.documentElement.classList.remove('is-theme-switching');
+      }, 300);
+    }
+    lastAppliedThemeId = nextTheme;
     applySettingsToDocument(document.documentElement, effective);
     const metaTheme = document.querySelector('meta[name="theme-color"]');
     if (metaTheme) metaTheme.setAttribute('content', effective.colors.background);
@@ -868,11 +881,14 @@
       }
       persistPreferencesDebounced.cancel();
       updatePreviewDebounced.cancel();
+      if (themeSwitchTimer) clearTimeout(themeSwitchTimer);
       revokeCachedAssetUrls();
     };
   });
 
   // On narrow screens avoid cramming two tiny panels side-by-side unless user explicitly chooses.
+  let sidebarVisible = $derived(globalSettings.editor.sidebarOpen && !focusMode);
+  let customizeVisible = $derived(customizeOpen && !focusMode);
   let showEditor = $derived(
     activeDoc && (globalSettings.editor.mode === 'editor' || globalSettings.editor.mode === 'split')
   );
@@ -889,9 +905,10 @@
     {activeDoc}
     dirty={activeDirty}
     mode={globalSettings.editor.mode}
-    sidebarOpen={globalSettings.editor.sidebarOpen && !focusMode}
-    {customizeOpen}
+    sidebarOpen={sidebarVisible}
+    customizeOpen={customizeVisible}
     {focusMode}
+    compactMode={globalSettings.editor.compactMode}
     themeName={effective.themeName}
     onToggleSidebar={() => {
       focusMode = false;
@@ -905,12 +922,32 @@
     onCycleTheme={cycleTheme}
     onToggleCustomize={() => (customizeOpen = !customizeOpen)}
     onToggleFocus={() => (focusMode = !focusMode)}
+    onToggleCompact={() =>
+      updateGlobal('editor', 'compactMode', !globalSettings.editor.compactMode)}
     onOpenExport={() => (exportModalOpen = true)}
     onOpenShortcuts={() => (shortcutsModalOpen = true)}
   />
 
   <main class="ink-workspace">
-    {#if globalSettings.editor.sidebarOpen && !focusMode}
+    {#if sidebarVisible || customizeVisible}
+      <button
+        type="button"
+        class="ink-panel-scrim"
+        aria-label="Close open panel"
+        tabindex="-1"
+        onclick={() => {
+          if (sidebarVisible) updateGlobal('editor', 'sidebarOpen', false);
+          if (customizeVisible) customizeOpen = false;
+        }}
+      ></button>
+    {/if}
+
+    <div
+      class="ink-sidebar-slot"
+      class:is-open={sidebarVisible}
+      aria-hidden={!sidebarVisible}
+      inert={!sidebarVisible}
+    >
       <Sidebar
         {documents}
         {recentFiles}
@@ -924,7 +961,7 @@
         onCloseDoc={requestCloseDoc}
         onDeleteDoc={requestDeleteDoc}
       />
-    {/if}
+    </div>
 
     {#if !activeDoc}
       <div class="ink-empty-state">
@@ -974,7 +1011,12 @@
       </div>
     {/if}
 
-    {#if customizeOpen && !focusMode}
+    <div
+      class="ink-drawer-slot"
+      class:is-open={customizeVisible}
+      aria-hidden={!customizeVisible}
+      inert={!customizeVisible}
+    >
       <CustomizePanel
         {activeDoc}
         {globalSettings}
@@ -996,7 +1038,7 @@
         onImportAllSettings={handleImportAllSettings}
         onNotify={showToast}
       />
-    {/if}
+    </div>
   </main>
 
   <StatusBar

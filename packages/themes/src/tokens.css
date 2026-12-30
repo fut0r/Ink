@@ -61,13 +61,29 @@
   --ink-topbar-height: 48px;
   --ink-statusbar-height: 30px;
   --ink-sidebar-width: 248px;
+  --ink-drawer-width: 320px;
   --ink-radius-sm: 4px;
   --ink-radius-md: 6px;
-  --ink-radius-lg: 8px;
+  --ink-radius-lg: 10px;
+
+  /* Elevation & surfaces */
+  --ink-elevation-sm: 0 1px 2px rgba(41, 37, 31, 0.05), 0 1px 1px rgba(41, 37, 31, 0.03);
+  --ink-elevation-md: 0 8px 24px rgba(41, 37, 31, 0.09), 0 2px 6px rgba(41, 37, 31, 0.05);
+  --ink-elevation-lg: 0 20px 48px rgba(41, 37, 31, 0.16), 0 4px 12px rgba(41, 37, 31, 0.08);
+  --ink-surface-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.45);
+  --ink-acrylic-blur: 14px;
+  --ink-acrylic-saturate: 1.08;
+
+  /* Ambient desk light around the paper */
+  --ink-ambient-top: rgba(255, 252, 245, 0.55);
+  --ink-ambient-edge: rgba(130, 114, 92, 0.09);
 
   /* Transitions */
   --ink-ease: cubic-bezier(0.22, 1, 0.36, 1);
-  --ink-duration: 160ms;
+  --ink-ease-exit: cubic-bezier(0.4, 0, 1, 1);
+  --ink-duration-fast: 120ms;
+  --ink-duration: 180ms;
+  --ink-duration-slow: 260ms;
 }
 
 [data-theme='aged-paper'] {
@@ -81,6 +97,11 @@
   --ink-heading: #2c2217;
   --ink-code-bg: #e7d8be;
   --ink-paper-shadow: 0 4px 18px rgba(60, 48, 35, 0.1), 0 1px 3px rgba(60, 48, 35, 0.06);
+  --ink-elevation-md: 0 8px 26px rgba(60, 48, 35, 0.12), 0 2px 6px rgba(60, 48, 35, 0.06);
+  --ink-elevation-lg: 0 20px 48px rgba(60, 48, 35, 0.2), 0 4px 12px rgba(60, 48, 35, 0.1);
+  --ink-surface-highlight: inset 0 1px 0 rgba(255, 248, 232, 0.38);
+  --ink-ambient-top: rgba(250, 240, 220, 0.5);
+  --ink-ambient-edge: rgba(96, 74, 46, 0.12);
 }
 
 [data-theme='ink-dark'] {
@@ -96,4 +117,10 @@
   --ink-danger: #d47b6f;
   --ink-success: #8bb08d;
   --ink-paper-shadow: 0 8px 28px rgba(0, 0, 0, 0.38), 0 1px 2px rgba(0, 0, 0, 0.3);
+  --ink-elevation-sm: 0 1px 2px rgba(0, 0, 0, 0.28), 0 1px 1px rgba(0, 0, 0, 0.2);
+  --ink-elevation-md: 0 10px 28px rgba(0, 0, 0, 0.38), 0 2px 6px rgba(0, 0, 0, 0.24);
+  --ink-elevation-lg: 0 22px 52px rgba(0, 0, 0, 0.54), 0 4px 14px rgba(0, 0, 0, 0.32);
+  --ink-surface-highlight: inset 0 1px 0 rgba(255, 248, 235, 0.06);
+  --ink-ambient-top: rgba(195, 155, 121, 0.055);
+  --ink-ambient-edge: rgba(0, 0, 0, 0.26);
 }

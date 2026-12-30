@@ -1,0 +1,38 @@
+---
+title: Desktop vs Web
+description: Differences between the Tauri desktop app and browser version.
+---
+
+import { Badge } from '@astrojs/starlight/components';
+import DocIcon from '../../components/DocIcon.astro';
+
+Both versions run the exact same Svelte 5 application (`apps/app`). Only the file storage adapter changes.
+
+<div class="ink-platform-row">
+  <div class="ink-platform-chip">
+    <DocIcon name="windows" size={18} />
+    <DocIcon name="macos" size={18} />
+    <DocIcon name="linux" size={18} />
+    <div>
+      Desktop<small>Tauri 2 native shell</small>
+    </div>
+  </div>
+  <div class="ink-platform-chip">
+    <DocIcon name="globe" size={18} />
+    <div>
+      Web Browser<small>Local IndexedDB + Service Worker</small>
+    </div>
+  </div>
+</div>
+
+| Capability                       | Desktop (Tauri 2)                       | Web Browser                                                          |
+| :------------------------------- | :-------------------------------------- | :------------------------------------------------------------------- |
+| Markdown editor & preview        | <Badge text="Full" variant="success" /> | <Badge text="Full" variant="success" />                              |
+| Paper, acrylic & ambient effects | <Badge text="Full" variant="success" /> | <Badge text="Full" variant="success" />                              |
+| Compact & Focus modes            | <Badge text="Full" variant="success" /> | <Badge text="Full" variant="success" />                              |
+| Offline operation                | Built-in                                | IndexedDB + Service Worker                                           |
+| Direct disk `.md` files          | Native dialogs & Rust commands          | File System Access API (where supported) or upload/download fallback |
+| External modification detection  | Yes (mtime check)                       | No                                                                   |
+| Local image storage              | `<Doc>.assets/` relative folder         | IndexedDB (`ink-asset://`)                                           |
+| Recent disk files                | Yes                                     | Stored in IndexedDB document list                                    |
+| External links                   | Native system browser (`plugin-opener`) | New tab (`noopener noreferrer`)                                      |

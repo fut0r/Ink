@@ -1,14 +1,16 @@
 ---
 title: Typography Customization
-description: Configure fonts and reading rhythm independently.
+description: Configure fonts and reading rhythm independently for editor, headings, body, code, and UI.
 ---
 
-Ink bundles three offline font families by default:
+Ink bundles four offline font families by default:
 
 - **Inter** for the interface.
 - **Source Serif 4** for writing preview and headings.
 - **JetBrains Mono** for code blocks and the default editor.
-- **Flux Regular** is used for the **Ink.** brand wordmark and display headings.
+- **Flux Regular** for the **Ink.** brand wordmark and display headings.
+
+![Ink Customize Type tab showing independent font selectors and size sliders](../../assets/screenshots/typography-tab.png)
 
 ## Independent font controls
 
@@ -20,7 +22,7 @@ In **Customize → Type**, set fonts separately for:
 - Code blocks
 - Application interface
 
-You can also adjust body font size, editor font size, line height, letter spacing, paragraph spacing, heading scale, and text alignment.
+You can also adjust body font size, editor font size, code font size, font weights, line height, letter spacing, paragraph spacing, heading scale, heading spacing, and text alignment.
 
 ## Importing local fonts
 

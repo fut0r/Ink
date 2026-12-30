@@ -50,6 +50,9 @@ export const DEFAULT_GLOBAL_SETTINGS = {
     syncScroll: true,
     autoSaveMs: 900,
     sidebarOpen: true,
+    compactMode: false,
+    acrylicBlur: true,
+    ambientBackground: true,
   },
   typography: {
     uiFont: FONT_PRESETS.ui[0].value,

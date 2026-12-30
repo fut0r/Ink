@@ -5,6 +5,7 @@ import {
   resolveEffectiveSettings,
   hasAnyDocumentOverride,
   settingsToCssVariables,
+  applySettingsToDocument,
   exportSettingsJson,
   parseSettingsJson,
 } from '../packages/customization/src/index.js';
@@ -79,5 +80,39 @@ describe('@ink/customization', () => {
     expect(parsed.customThemes).toHaveLength(1);
     expect(parsed.customThemes[0].name).toBe('Quiet Sand');
     expect(parsed.customThemes[0].builtin).toBe(false);
+  });
+
+  it('defaults and preserves compact mode, acrylic blur, and ambient background preferences', () => {
+    const defaults = mergeGlobalSettings({});
+    expect(defaults.editor.compactMode).toBe(false);
+    expect(defaults.editor.acrylicBlur).toBe(true);
+    expect(defaults.editor.ambientBackground).toBe(true);
+
+    const custom = mergeGlobalSettings({
+      editor: { compactMode: true, acrylicBlur: false, ambientBackground: false },
+    });
+    expect(custom.editor.compactMode).toBe(true);
+    expect(custom.editor.acrylicBlur).toBe(false);
+    expect(custom.editor.ambientBackground).toBe(false);
+
+    const restored = parseSettingsJson(exportSettingsJson(custom, []));
+    expect(restored.settings.editor.compactMode).toBe(true);
+    expect(restored.settings.editor.acrylicBlur).toBe(false);
+    expect(restored.settings.editor.ambientBackground).toBe(false);
+
+    const props = {};
+    const mockEl = {
+      dataset: {},
+      style: {
+        setProperty: (k, v) => {
+          props[k] = v;
+        },
+      },
+    };
+    applySettingsToDocument(mockEl, resolveEffectiveSettings(custom));
+    expect(mockEl.dataset.compact).toBe('true');
+    expect(mockEl.dataset.acrylic).toBe('false');
+    expect(mockEl.dataset.ambient).toBe('false');
+    expect(props['--ink-paper']).toBe('#FAF7EF');
   });
 });

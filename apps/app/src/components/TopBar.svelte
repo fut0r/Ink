@@ -9,6 +9,8 @@
     SlidersHorizontal,
     Maximize2,
     Minimize2,
+    PanelTopClose,
+    PanelTopOpen,
     Columns2,
     Eye,
     PenLine,
@@ -23,6 +25,7 @@
     sidebarOpen = true,
     customizeOpen = false,
     focusMode = false,
+    compactMode = false,
     themeName = 'Classic Paper',
     onToggleSidebar,
     onNew,
@@ -33,6 +36,7 @@
     onCycleTheme,
     onToggleCustomize,
     onToggleFocus,
+    onToggleCompact,
     onOpenExport,
     onOpenShortcuts,
   } = $props();
@@ -42,7 +46,7 @@
   <div class="ink-topbar-left">
     <button
       type="button"
-      class="ink-icon-btn"
+      class="ink-icon-btn ink-anim-sidebar"
       aria-label={sidebarOpen ? 'Hide documents sidebar' : 'Show documents sidebar'}
       aria-pressed={sidebarOpen}
       title="Toggle sidebar"
@@ -143,7 +147,7 @@
 
     <button
       type="button"
-      class="ink-icon-btn"
+      class="ink-icon-btn ink-anim-palette"
       aria-label={`Switch theme (current: ${themeName})`}
       title={`Theme: ${themeName} (click to cycle)`}
       onclick={onCycleTheme}
@@ -153,7 +157,7 @@
 
     <button
       type="button"
-      class="ink-icon-btn"
+      class="ink-icon-btn ink-anim-down"
       aria-label="Export document"
       title="Export Markdown, HTML, or PDF"
       disabled={!activeDoc}
@@ -174,7 +178,22 @@
 
     <button
       type="button"
-      class="ink-icon-btn"
+      class="ink-icon-btn ink-hide-sm ink-anim-lift"
+      aria-label={compactMode ? 'Disable compact mode' : 'Enable compact mode'}
+      aria-pressed={compactMode}
+      title={compactMode ? 'Compact mode on (click to expand chrome)' : 'Compact mode'}
+      onclick={onToggleCompact}
+    >
+      {#if compactMode}
+        <PanelTopOpen size={15} />
+      {:else}
+        <PanelTopClose size={15} />
+      {/if}
+    </button>
+
+    <button
+      type="button"
+      class="ink-icon-btn ink-anim-expand"
       aria-label={focusMode ? 'Exit focus mode' : 'Enter focus mode'}
       aria-pressed={focusMode}
       title="Distraction-free focus mode"
@@ -189,7 +208,7 @@
 
     <button
       type="button"
-      class="ink-icon-btn"
+      class="ink-icon-btn ink-anim-sliders"
       aria-label="Page customization"
       aria-pressed={customizeOpen}
       title="Customize paper, theme, and typography"

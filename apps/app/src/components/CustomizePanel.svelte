@@ -390,6 +390,30 @@
             />
           </label>
         </div>
+
+        <div class="ink-field">
+          <div class="ink-field-label"><span>Workspace effects</span></div>
+          <label class="ink-check-row">
+            <span>Compact mode</span>
+            <input
+              type="checkbox"
+              checked={globalSettings.editor.compactMode}
+              onchange={(e) => onUpdateGlobal('editor', 'compactMode', e.currentTarget.checked)}
+            />
+          </label>
+          <label class="ink-check-row">
+            <span>Acrylic blur on panels</span>
+            <input
+              type="checkbox"
+              checked={globalSettings.editor.acrylicBlur}
+              onchange={(e) => onUpdateGlobal('editor', 'acrylicBlur', e.currentTarget.checked)}
+            />
+          </label>
+          <p class="ink-field-hint">
+            Subtle translucent blur applies only to toolbars, side panels, and dialogs — never to
+            the writing surface.
+          </p>
+        </div>
       </Tabs.Content>
 
       <!-- TYPOGRAPHY -->
@@ -807,6 +831,22 @@
             <option value="warm">Warm</option>
             <option value="deep">Deep</option>
           </select>
+        </div>
+
+        <div class="ink-field">
+          <label class="ink-check-row">
+            <span>Ambient desk background</span>
+            <input
+              type="checkbox"
+              checked={globalSettings.editor.ambientBackground}
+              onchange={(e) =>
+                onUpdateGlobal('editor', 'ambientBackground', e.currentTarget.checked)}
+            />
+          </label>
+          <p class="ink-field-hint">
+            Adds a gentle light falloff around the paper sheet while keeping the writing surface
+            uniform and calm.
+          </p>
         </div>
       </Tabs.Content>
 

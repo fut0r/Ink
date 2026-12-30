@@ -17,3 +17,5 @@ The live preview uses **Remark** (`remark-parse`, `remark-gfm`) and **Rehype** (
 - Fenced code blocks display a **Copy** button on hover/focus.
 - Broken or unreachable images display a calm placeholder with the image's alt text.
 - Editor and preview scroll synchronization is enabled by default in Split view.
+
+![Rendered live preview in Ink Dark theme](../../assets/screenshots/ink-dark.png)

@@ -1,19 +1,25 @@
 ---
 title: Page Customization
-description: Shape the writing sheet, textures, layout, and inheritance.
+description: Shape the writing sheet, paper textures, acrylic blur, ambient background, and layout inheritance.
 ---
 
-Ink's **Customize** panel is organized into six sections: **General**, **Type**, **Colors**, **Paper**, **Layout**, and **Advanced**.
+Ink's **Customize** panel opens as a smooth side drawer organized into six sections: **General**, **Type**, **Colors**, **Paper**, **Layout**, and **Advanced**.
 
-![Page customization drawer open in Ink](/screenshots/customization.png)
+![Page customization drawer open in Ink showing themes, editor preferences, and workspace effects](../../assets/screenshots/customization.png)
 
-## Paper options
+## Workspace effects (`General`)
 
-- **Texture**: None, Cotton Grain, Laid Paper, Subtle Dot Grid, or Ruled Notebook (all subtle CSS patterns — zero external image downloads).
-- **Texture intensity** and **Paper opacity**
-- **Border width**, **Corner radius**, and **Shadow** (None, Soft, Warm, Deep)
+- **Compact mode**: Tightens toolbars, status bar, sidebar width, and outer paper margins so more of the writing surface stays visible.
+- **Acrylic blur on panels**: Optional subtle translucent blur on floating dialogs, popovers, toolbars, side panels, and toasts. Writing content and the paper sheet are never blurred. Turn it off anytime if you prefer opaque surfaces or are on a low-end device.
 
-## Layout options
+## Paper options (`Paper`)
+
+- **Texture**: None, Cotton Grain (organic noise tile rendered locally via inline SVG — zero external downloads), Laid Paper, Subtle Dot Grid, or Ruled Notebook.
+- **Texture intensity** and **Paper opacity** for fine tactile balance.
+- **Border width**, **Corner radius**, and **Shadow** (None, Soft, Warm, Deep).
+- **Ambient desk background**: Adds a gentle light falloff around the paper sheet while keeping the writing surface itself calm and uniform.
+
+## Layout options (`Layout`)
 
 - **Continuous** scrolling (default) or **Page-based** (paginated guide lines with adjustable page height).
 - **Paper position**: Centered, Wide, or Aligned left.

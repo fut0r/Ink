@@ -31,6 +31,12 @@ function normalizeEditor(editor) {
     syncScroll: Boolean(editor.syncScroll),
     autoSaveMs: clampNum(editor.autoSaveMs, 400, 10000, d.autoSaveMs),
     sidebarOpen: Boolean(editor.sidebarOpen),
+    compactMode: Boolean(editor.compactMode),
+    acrylicBlur: editor.acrylicBlur !== undefined ? Boolean(editor.acrylicBlur) : d.acrylicBlur,
+    ambientBackground:
+      editor.ambientBackground !== undefined
+        ? Boolean(editor.ambientBackground)
+        : d.ambientBackground,
   };
 }
 

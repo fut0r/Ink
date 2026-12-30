@@ -48,6 +48,12 @@
   .ink-brand-svg {
     display: block;
     flex-shrink: 0;
+    transition: transform var(--ink-duration) var(--ink-ease);
+    transform-origin: 50% 70%;
+  }
+
+  .ink-brand:hover .ink-brand-svg {
+    transform: rotate(-3deg) scale(1.03);
   }
 
   .ink-wordmark {

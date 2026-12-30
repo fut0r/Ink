@@ -6,4 +6,4 @@ Be respectful, direct, and constructive.
 - Do not harass, demean, or exclude contributors.
 - Keep discussions grounded in Ink's goals of simplicity, privacy, and maintainability.
 
-Report concerns privately to the maintainer via email (`fut0r@arabdev.site`).
+Report concerns privately to the maintainer via email (`fut0r@ornyx.org`).

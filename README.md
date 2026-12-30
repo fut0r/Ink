@@ -1,5 +1,7 @@
 # Ink.
 
+![Ink logo](assets/branding/favicon.svg)
+
 **A quiet place for your thoughts.**
 
 _Your Words. Your Paper. Your Ink._

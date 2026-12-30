@@ -1,117 +1,173 @@
-# Ink.
+# Ink
 
-![Ink logo](assets/branding/favicon.svg)
+<p align="center">
+  <img src="assets/branding/favicon.svg" alt="Ink logo" width="96" height="96">
+</p>
 
 **A quiet place for your thoughts.**
 
-_Your Words. Your Paper. Your Ink._
+Ink is an open-source Markdown editor built around a simple idea: writing should feel comfortable.
 
-Ink is an open-source, local-first Markdown editor built around a calm, paper-inspired writing experience. Documents remain ordinary `.md` and `.markdown` files on your device — no accounts, no telemetry, and no cloud backend required.
+It combines a familiar Markdown workflow with a paper-inspired interface, customizable themes, and local document storage. Your documents stay on your device as regular Markdown files. No account or cloud service is required.
 
 ![Ink editor in Classic Paper theme](assets/screenshots/classic-paper.png)
 
 ## Features
 
-- **Distraction-free writing** — CodeMirror 6 editor with Write, Split, Read, and Focus modes.
-- **Live sanitized preview** — Real-time Markdown rendering via Remark, Rehype, GFM tables, task lists, syntax-highlighted code blocks with copy buttons, and strict `rehype-sanitize` XSS protection.
-- **Built-in themes** — Classic Paper (default), Aged Paper, and Ink Dark, plus custom theme creation, duplication, renaming, deletion, and JSON import/export.
-- **Paper-inspired customization** — Customize paper texture (grain, laid, dots, ruled), intensity, opacity, width, margins, padding, border, radius, shadow, and continuous or paginated layouts.
-- **Independent typography** — Set fonts separately for UI, editor, preview body, headings, and code. Bundled offline fonts (`Inter`, `Source Serif 4`, `JetBrains Mono`, `Flux Regular`) plus local `.ttf`/`.otf`/`.woff`/`.woff2` font imports.
-- **Global & per-document overrides** — Override theme, colors, paper, typography, or layout for a single document without affecting others.
-- **Images & media** — Insert via file picker, drag-and-drop, clipboard paste, or external URL with alt text, caption, width, and alignment. Desktop stores images in a sibling `<Document>.assets/` folder; web stores them in IndexedDB.
-- **Exports** — Export as `.md`, standalone styled `.html` (with embedded local images), or PDF via Ink's clean print stylesheet.
-- **Privacy-first** — Zero analytics, zero tracking, zero automatic uploads. Works offline.
+- **Writing modes** — Switch between Write, Split, Read, and Focus modes.
+- **Markdown preview** — Live rendering with tables, task lists, syntax highlighting, and sanitized HTML.
+- **Themes** — Classic Paper, Aged Paper, and Ink Dark, with support for creating and importing custom themes.
+- **Paper customization** — Adjust textures, dimensions, margins, spacing, borders, and page layout.
+- **Typography** — Configure fonts independently for the interface, editor, headings, preview, and code.
+- **Document settings** — Set individual themes, colors, typography, and layout options for each document.
+- **Images** — Add images using the file picker, drag and drop, clipboard paste, or external URLs.
+- **Export** — Save Markdown files, export styled HTML, or print documents to PDF.
 
-## Technology Stack
+## Platforms
 
-- **Main application** (`apps/app`): Svelte 5, JavaScript, Vite, Bits UI, CodeMirror 6, Remark/Rehype, Vanilla CSS
-- **Desktop wrapper** (`apps/desktop`): Tauri 2 (Rust) using the same Svelte frontend
-- **Website** (`apps/website`): Astro, Vanilla CSS, shared design tokens
-- **Documentation** (`apps/docs`): Astro Starlight
-- **Shared packages** (`packages/`): `shared`, `themes`, `customization`, `markdown`
+| Platform | Storage | Status |
+|---|---|---|
+| Web | IndexedDB | Available for local use |
+| Windows | Local files | Tauri desktop build configured |
+| macOS | Local files | Tauri desktop build configured |
+| Linux | Local files | Tauri desktop build configured |
 
-## Repository Structure
+The web version stores documents, images, themes, and imported fonts in IndexedDB. The desktop version uses local document files and stores document images in a sibling `.assets` directory.
+
+Desktop builds require the appropriate native development tools for each operating system.
+
+## Technology
+
+- **Application:** Svelte 5, JavaScript, Vite
+- **Editor:** CodeMirror 6
+- **Markdown:** Remark, Rehype, GitHub Flavored Markdown
+- **Components:** Bits UI
+- **Desktop:** Tauri 2 and Rust
+- **Website:** Astro
+- **Documentation:** Astro Starlight
+- **Styling:** CSS
+
+## Project Structure
 
 ```text
-ink/
+Ink/
 ├── apps/
-│   ├── app/          # Shared Svelte 5 editor application (Web & Desktop frontend)
-│   ├── desktop/      # Tauri 2 native desktop wrapper (Rust)
-│   ├── website/      # Astro marketing website
-│   └── docs/         # Astro Starlight documentation
+│   ├── app/          # Web application and shared editor
+│   ├── desktop/      # Tauri desktop application
+│   ├── website/      # Main website
+│   └── docs/         # Documentation
 ├── packages/
-│   ├── shared/       # Brand constants, file/URL safety helpers, text metrics
-│   ├── themes/       # Built-in themes, CSS tokens, paper textures
-│   ├── customization/# Defaults, inheritance merge, CSS variable mapping
-│   └── markdown/     # Remark/Rehype + rehype-sanitize pipeline & HTML export
+│   ├── shared/       # Shared utilities
+│   ├── themes/       # Built-in themes and design tokens
+│   ├── customization/ # Theme and layout customization
+│   └── markdown/     # Markdown processing and HTML export
 ├── assets/
-│   ├── branding/     # Custom SVG logo set, PNGs, ICO, ICNS, Open Graph image
-│   ├── fonts/        # Flux Regular font asset & font documentation
-│   └── screenshots/  # Captured screenshots of the running application
-├── scripts/          # Asset generation & screenshot capture scripts
-├── tests/            # Vitest unit tests
-└── .github/          # CI, desktop packaging workflows, issue/PR templates
+│   ├── branding/
+│   ├── fonts/
+│   └── screenshots/
+├── scripts/
+├── tests/
+└── .github/
 ```
 
-## Running Locally
+## Getting Started
 
-Requires **Node.js 20+** and **npm 10+**:
+### Requirements
+
+- Node.js 20 or newer
+- npm 10 or newer
+
+### Installation
 
 ```bash
 git clone https://github.com/fut0r/Ink.git
 cd Ink
 npm install
+```
 
-# Run the editor in your browser
+### Development
+
+Run the editor:
+
+```bash
 npm run dev
+```
 
-# Run the marketing website
+Run the website:
+
+```bash
 npm run dev:website
+```
 
-# Run the documentation site
+Run the documentation:
+
+```bash
 npm run dev:docs
 ```
 
-## Building & Testing
+Run the desktop application:
 
 ```bash
-# Unit tests
-npm test
+npm run dev:desktop
+```
 
-# Lint & formatting checks
-npm run lint
-npm run format:check
+## Build & Test
 
-# Production builds (web app, website, docs)
+Build the web application, website, and documentation:
+
+```bash
 npm run build
+```
 
-# Native desktop build (requires Rust + OS SDK)
+Build individual projects:
+
+```bash
+npm run build:app
+npm run build:website
+npm run build:docs
+```
+
+Build the desktop application:
+
+```bash
 npm run build:desktop
 ```
 
-## Platform Availability
+Run the test suite:
 
-- **Web**: Ready to run and build locally (`npm run build:app`). Persists notes, images, custom themes, and imported fonts locally in `IndexedDB`.
-- **Desktop (Windows, macOS, Linux)**: Configured with Tauri 2 and least-privilege capabilities. Cross-platform builds require Rust and native OS toolchains (`MSVC + C++ Build Tools` on Windows, `Xcode CLT` on macOS, `WebKitGTK` on Linux). See `.github/workflows/desktop.yml`.
+```bash
+npm test
+```
+
+Check code quality and formatting:
+
+```bash
+npm run lint
+npm run format:check
+```
 
 ## Privacy
 
-Ink collects no telemetry, analytics, or user data and requires no account. External network requests happen only when a document loads an external `http://`/`https://` image URL or when you open an external link.
+Ink does not require an account and does not include analytics or telemetry.
 
-## Licensing
+Documents are stored locally. Ink does not automatically upload your files to a remote server.
 
-Ink's source code is licensed under **GPL-3.0-only** — see [LICENSE](LICENSE).
-
-Third-party npm/Cargo dependencies retain their own respective licenses. See [assets/fonts/README.md](assets/fonts/README.md) for bundled font licensing notes (including `Flux Regular`).
-
-### Icon System
-
-All UI icons across the app, website, and documentation use a single license-compatible family ([Lucide](https://lucide.dev), ISC license) with unified optical stroke weight (`1.65`), rounded caps/joins, and SF-Symbols-inspired restraint. Apple's proprietary SF Symbols assets are intentionally not bundled. The custom Ink bottle-and-quill logo remains original artwork.
+External network requests may occur when you load an external image or open an external link.
 
 ## Contributing
 
-See [CONTRIBUTING.md](CONTRIBUTING.md), [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md), and [SECURITY.md](SECURITY.md).
+Contributions are welcome. Before submitting a change, please read:
 
-# Creator
+- [Contributing Guidelines](CONTRIBUTING.md)
+- [Code of Conduct](CODE_OF_CONDUCT.md)
+- [Security Policy](SECURITY.md)
 
-Ink is made by **Zyad Mohamed (fut0r)** <https://fut0r.arabdev.site> <https://github.com/fut0r> `fut0r@ornyx.org`
+## License
+
+Ink is licensed under the [GNU General Public License v3.0](LICENSE).
+
+Third-party dependencies and bundled fonts retain their respective licenses. See [assets/fonts/README.md](assets/fonts/README.md) for font licensing information.
+
+## Creator
+
+Made by [Zyad Mohamed](https://github.com/fut0r).

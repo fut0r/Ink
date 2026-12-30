@@ -459,7 +459,7 @@ textarea:focus-visible,
 
 [data-acrylic='true'] .ink-sidebar,
 [data-acrylic='true'] .ink-drawer {
-  background: color-mix(in srgb, var(--ink-surface) 88%, transparent);
+  background: color-mix(in srgb, var(--ink-surface) 93%, transparent);
   -webkit-backdrop-filter: blur(var(--ink-acrylic-blur)) saturate(var(--ink-acrylic-saturate));
   backdrop-filter: blur(var(--ink-acrylic-blur)) saturate(var(--ink-acrylic-saturate));
 }

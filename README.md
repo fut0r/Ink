@@ -102,6 +102,10 @@ Ink's source code is licensed under **GPL-3.0-only** — see [LICENSE](LICENSE).
 
 Third-party npm/Cargo dependencies retain their own respective licenses. See [assets/fonts/README.md](assets/fonts/README.md) for bundled font licensing notes (including `Flux Regular`).
 
+### Icon System
+
+All UI icons across the app, website, and documentation use a single license-compatible family ([Lucide](https://lucide.dev), ISC license) with unified optical stroke weight (`1.65`), rounded caps/joins, and SF-Symbols-inspired restraint. Apple's proprietary SF Symbols assets are intentionally not bundled. The custom Ink bottle-and-quill logo remains original artwork.
+
 ## Contributing
 
 See [CONTRIBUTING.md](CONTRIBUTING.md), [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md), and [SECURITY.md](SECURITY.md).

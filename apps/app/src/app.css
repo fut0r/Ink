@@ -425,10 +425,10 @@ textarea:focus-visible,
   pointer-events: none;
   z-index: 15;
   transition:
-    margin-left 220ms var(--ink-ease),
-    transform 220ms var(--ink-ease),
-    opacity 180ms var(--ink-ease),
-    visibility 0s linear 220ms;
+    margin-left var(--ink-duration-sidebar) var(--ink-ease),
+    transform var(--ink-duration-sidebar) var(--ink-ease),
+    opacity var(--ink-duration) var(--ink-ease),
+    visibility 0s linear var(--ink-duration-sidebar);
 }
 
 .ink-sidebar-slot.is-open {
@@ -438,9 +438,9 @@ textarea:focus-visible,
   visibility: visible;
   pointer-events: auto;
   transition:
-    margin-left 220ms var(--ink-ease),
-    transform 220ms var(--ink-ease),
-    opacity 180ms var(--ink-ease),
+    margin-left var(--ink-duration-sidebar) var(--ink-ease),
+    transform var(--ink-duration-sidebar) var(--ink-ease),
+    opacity var(--ink-duration) var(--ink-ease),
     visibility 0s linear 0s;
 }
 
@@ -851,10 +851,10 @@ textarea:focus-visible,
   pointer-events: none;
   z-index: 18;
   transition:
-    margin-right 220ms var(--ink-ease),
-    transform 220ms var(--ink-ease),
-    opacity 180ms var(--ink-ease),
-    visibility 0s linear 220ms;
+    margin-right var(--ink-duration-sidebar) var(--ink-ease),
+    transform var(--ink-duration-sidebar) var(--ink-ease),
+    opacity var(--ink-duration) var(--ink-ease),
+    visibility 0s linear var(--ink-duration-sidebar);
 }
 
 .ink-drawer-slot.is-open {
@@ -864,9 +864,9 @@ textarea:focus-visible,
   visibility: visible;
   pointer-events: auto;
   transition:
-    margin-right 220ms var(--ink-ease),
-    transform 220ms var(--ink-ease),
-    opacity 180ms var(--ink-ease),
+    margin-right var(--ink-duration-sidebar) var(--ink-ease),
+    transform var(--ink-duration-sidebar) var(--ink-ease),
+    opacity var(--ink-duration) var(--ink-ease),
     visibility 0s linear 0s;
 }
 
@@ -964,7 +964,7 @@ textarea:focus-visible,
 
 /* Lightweight entrance animation when switching Customize tabs */
 .ink-drawer-body [role='tabpanel'][data-state='active'] {
-  animation: inkPanelEnter 160ms var(--ink-ease);
+  animation: inkPanelEnter var(--ink-duration-popover) var(--ink-ease);
 }
 
 .ink-field {
@@ -1243,11 +1243,11 @@ textarea:focus-visible,
 }
 
 .ink-modal-overlay[data-state='open'] {
-  animation: inkOverlayIn 160ms var(--ink-ease) forwards;
+  animation: inkOverlayIn var(--ink-duration-popover) var(--ink-ease) forwards;
 }
 
 .ink-modal-overlay[data-state='closed'] {
-  animation: inkOverlayOut 130ms var(--ink-ease-exit) forwards;
+  animation: inkOverlayOut var(--ink-duration-hover) var(--ink-ease-exit) forwards;
 }
 
 .ink-modal-content {
@@ -1274,11 +1274,11 @@ textarea:focus-visible,
 }
 
 .ink-modal-content[data-state='open'] {
-  animation: inkModalIn 190ms var(--ink-ease) forwards;
+  animation: inkModalIn var(--ink-duration-popover) var(--ink-ease) forwards;
 }
 
 .ink-modal-content[data-state='closed'] {
-  animation: inkModalOut 130ms var(--ink-ease-exit) forwards;
+  animation: inkModalOut var(--ink-duration-hover) var(--ink-ease-exit) forwards;
 }
 
 .ink-modal-title {
@@ -1408,16 +1408,16 @@ textarea:focus-visible,
     transform: translateX(-100%);
     box-shadow: var(--ink-elevation-lg);
     transition:
-      transform 220ms var(--ink-ease),
-      opacity 180ms var(--ink-ease),
-      visibility 0s linear 220ms;
+      transform var(--ink-duration-sidebar) var(--ink-ease),
+      opacity var(--ink-duration) var(--ink-ease),
+      visibility 0s linear var(--ink-duration-sidebar);
   }
 
   .ink-sidebar-slot.is-open {
     transform: translateX(0);
     transition:
-      transform 220ms var(--ink-ease),
-      opacity 180ms var(--ink-ease),
+      transform var(--ink-duration-sidebar) var(--ink-ease),
+      opacity var(--ink-duration) var(--ink-ease),
       visibility 0s linear 0s;
   }
 
@@ -1431,16 +1431,16 @@ textarea:focus-visible,
     transform: translateX(100%);
     box-shadow: var(--ink-elevation-lg);
     transition:
-      transform 220ms var(--ink-ease),
-      opacity 180ms var(--ink-ease),
-      visibility 0s linear 220ms;
+      transform var(--ink-duration-sidebar) var(--ink-ease),
+      opacity var(--ink-duration) var(--ink-ease),
+      visibility 0s linear var(--ink-duration-sidebar);
   }
 
   .ink-drawer-slot.is-open {
     transform: translateX(0);
     transition:
-      transform 220ms var(--ink-ease),
-      opacity 180ms var(--ink-ease),
+      transform var(--ink-duration-sidebar) var(--ink-ease),
+      opacity var(--ink-duration) var(--ink-ease),
       visibility 0s linear 0s;
   }
 

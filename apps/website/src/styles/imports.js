@@ -6,3 +6,4 @@ import '@fontsource/source-serif-4/400-italic.css';
 import '@fontsource/source-serif-4/600.css';
 import '@fontsource/jetbrains-mono/400.css';
 import '@ink/themes/tokens.css';
+import '@ink/themes/textures.css';

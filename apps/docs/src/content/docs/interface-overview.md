@@ -32,3 +32,7 @@ Enable **Compact Mode** from the top bar button (hidden on tiny screens) or in *
 - Theme changes cross-fade smoothly across chrome and paper surfaces without animating typing or cursor movement.
 - Dialogs and settings tabs use lightweight entrance and exit animations.
 - All animations and icon hover shifts automatically respect your system's `prefers-reduced-motion` setting.
+
+## Icon system
+
+Ink uses a single license-compatible icon family (**Lucide**, ISC license) across the desktop/web editor, website, and documentation with a unified optical stroke weight (`1.65`) and rounded joins. Apple's restricted SF Symbols assets are intentionally not bundled.

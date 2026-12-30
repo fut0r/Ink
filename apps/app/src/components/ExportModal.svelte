@@ -24,7 +24,7 @@
           }}
         >
           <span style="display:flex; align-items:center; gap:10px;">
-            <FileText size={18} />
+            <FileText size={18} strokeWidth={1.65} />
             <span>
               <strong style="display:block; font-size:13.5px;">Markdown (.md)</strong>
               <span class="ink-field-hint" style="margin:0;">
@@ -43,7 +43,7 @@
           }}
         >
           <span style="display:flex; align-items:center; gap:10px;">
-            <Code2 size={18} />
+            <Code2 size={18} strokeWidth={1.65} />
             <span>
               <strong style="display:block; font-size:13.5px;">Standalone HTML (.html)</strong>
               <span class="ink-field-hint" style="margin:0;">
@@ -62,7 +62,7 @@
           }}
         >
           <span style="display:flex; align-items:center; gap:10px;">
-            <Printer size={18} />
+            <Printer size={18} strokeWidth={1.65} />
             <span>
               <strong style="display:block; font-size:13.5px;">PDF / Print</strong>
               <span class="ink-field-hint" style="margin:0;">

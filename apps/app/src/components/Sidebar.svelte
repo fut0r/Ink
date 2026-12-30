@@ -26,11 +26,11 @@
 
   <div class="ink-sidebar-actions">
     <button type="button" class="ink-sidebar-action-btn" onclick={onNew}>
-      <FilePlus2 size={14} />
+      <FilePlus2 size={14} strokeWidth={1.65} />
       <span>New</span>
     </button>
     <button type="button" class="ink-sidebar-action-btn" onclick={onOpen}>
-      <FolderOpen size={14} />
+      <FolderOpen size={14} strokeWidth={1.65} />
       <span>Open</span>
     </button>
   </div>
@@ -50,7 +50,7 @@
             onclick={() => onSelect(doc.id)}
           >
             <div class="ink-doc-item-title">
-              <FileText size={13} style="flex-shrink:0; opacity:0.65;" />
+              <FileText size={13} strokeWidth={1.65} style="flex-shrink:0; opacity:0.65;" />
               <span style="overflow:hidden; text-overflow:ellipsis;">{doc.title}</span>
               {#if dirtyIds.has(doc.id)}
                 <span class="ink-dirty-dot" title="Unsaved changes"></span>
@@ -71,7 +71,7 @@
               title="Rename"
               onclick={() => onRenameDoc(doc)}
             >
-              <Pencil size={12} />
+              <Pencil size={12} strokeWidth={1.65} />
             </button>
             {#if doc.source === 'disk' || doc.source === 'fsa'}
               <button
@@ -81,7 +81,7 @@
                 title="Close"
                 onclick={() => onCloseDoc(doc)}
               >
-                <X size={13} />
+                <X size={13} strokeWidth={1.65} />
               </button>
             {:else}
               <button
@@ -91,7 +91,7 @@
                 title="Delete"
                 onclick={() => onDeleteDoc(doc)}
               >
-                <Trash2 size={12} />
+                <Trash2 size={12} strokeWidth={1.65} />
               </button>
             {/if}
           </div>
@@ -110,7 +110,7 @@
             onclick={() => onOpenRecent(recent)}
           >
             <div class="ink-doc-item-title">
-              <FileText size={13} style="flex-shrink:0; opacity:0.5;" />
+              <FileText size={13} strokeWidth={1.65} style="flex-shrink:0; opacity:0.5;" />
               <span style="overflow:hidden; text-overflow:ellipsis;">{recent.name}</span>
             </div>
             <div class="ink-doc-item-meta">{recent.path}</div>

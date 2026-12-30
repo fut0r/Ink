@@ -78,12 +78,21 @@
   --ink-ambient-top: rgba(255, 252, 245, 0.55);
   --ink-ambient-edge: rgba(130, 114, 92, 0.09);
 
-  /* Transitions */
+  /* Motion & transitions */
   --ink-ease: cubic-bezier(0.22, 1, 0.36, 1);
   --ink-ease-exit: cubic-bezier(0.4, 0, 1, 1);
   --ink-duration-fast: 120ms;
+  --ink-duration-hover: 140ms;
+  --ink-duration-feedback: 150ms;
+  --ink-duration-popover: 175ms;
   --ink-duration: 180ms;
+  --ink-duration-sidebar: 230ms;
   --ink-duration-slow: 260ms;
+  --ink-duration-text-fade: 420ms;
+  --ink-duration-slide: 520ms;
+  --ink-duration-reveal: 540ms;
+  --ink-duration-hero-text: 620ms;
+  --ink-slide-distance: 20px;
 }
 
 [data-theme='aged-paper'] {

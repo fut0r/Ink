@@ -191,7 +191,7 @@
       aria-label="Close customization panel"
       onclick={onClose}
     >
-      <X size={16} />
+      <X size={16} strokeWidth={1.65} />
     </button>
   </div>
 
@@ -219,7 +219,7 @@
       </span>
       {#if effective.hasDocumentOverrides}
         <button type="button" class="ink-btn ink-btn-sm" onclick={onResetDocOverrides}>
-          <RotateCcw size={12} /> Clear
+          <RotateCcw size={12} strokeWidth={1.65} /> Clear
         </button>
       {/if}
     </div>
@@ -275,7 +275,7 @@
                       aria-label={`Duplicate ${theme.name}`}
                       onclick={() => handleDuplicateTheme(theme)}
                     >
-                      <Copy size={12} />
+                      <Copy size={12} strokeWidth={1.65} />
                     </button>
                     <button
                       type="button"
@@ -284,7 +284,7 @@
                       aria-label={`Export ${theme.name}`}
                       onclick={() => handleExportTheme(theme)}
                     >
-                      <Download size={12} />
+                      <Download size={12} strokeWidth={1.65} />
                     </button>
                     {#if !theme.builtin}
                       <button
@@ -297,7 +297,7 @@
                           renameThemeText = theme.name;
                         }}
                       >
-                        <Pencil size={12} />
+                        <Pencil size={12} strokeWidth={1.65} />
                       </button>
                       <button
                         type="button"
@@ -306,7 +306,7 @@
                         aria-label={`Delete ${theme.name}`}
                         onclick={() => onDeleteCustomTheme(theme.id)}
                       >
-                        <Trash2 size={12} />
+                        <Trash2 size={12} strokeWidth={1.65} />
                       </button>
                     {/if}
                   </div>
@@ -351,7 +351,7 @@
             class="ink-btn ink-btn-sm"
             onclick={() => themeImportInput?.click()}
           >
-            <Upload size={12} /> Import Theme
+            <Upload size={12} strokeWidth={1.65} /> Import Theme
           </button>
         </div>
 
@@ -497,7 +497,7 @@
             onchange={handleFontFileChange}
           />
           <button type="button" class="ink-btn ink-btn-sm" onclick={() => fontImportInput?.click()}>
-            <Upload size={12} /> Import Font File
+            <Upload size={12} strokeWidth={1.65} /> Import Font File
           </button>
           {#if supportsLocalFontQuery()}
             <button
@@ -1046,7 +1046,7 @@
                   aria-label={`Remove font ${font.family}`}
                   onclick={() => onDeleteFont(font.id)}
                 >
-                  <Trash2 size={12} />
+                  <Trash2 size={12} strokeWidth={1.65} />
                 </button>
               </div>
             {/each}
@@ -1057,7 +1057,7 @@
           <div class="ink-field-label"><span>Backup &amp; reset</span></div>
           <div class="ink-btn-row">
             <button type="button" class="ink-btn ink-btn-sm" onclick={onExportAllSettings}>
-              <Download size={12} /> Export Settings
+              <Download size={12} strokeWidth={1.65} /> Export Settings
             </button>
             <input
               bind:this={settingsImportInput}
@@ -1071,12 +1071,12 @@
               class="ink-btn ink-btn-sm"
               onclick={() => settingsImportInput?.click()}
             >
-              <Upload size={12} /> Import Settings
+              <Upload size={12} strokeWidth={1.65} /> Import Settings
             </button>
           </div>
           <div style="margin-top:12px;">
             <button type="button" class="ink-btn ink-btn-sm" onclick={onResetGlobal}>
-              <RotateCcw size={12} /> Reset Global Defaults
+              <RotateCcw size={12} strokeWidth={1.65} /> Reset Global Defaults
             </button>
           </div>
         </div>

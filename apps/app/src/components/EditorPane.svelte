@@ -241,7 +241,7 @@
         aria-label="Heading 2"
         onclick={() => prefixCurrentLines(view, '## ')}
       >
-        <Heading2 size={15} />
+        <Heading2 size={15} strokeWidth={1.65} />
       </button>
       <button
         type="button"
@@ -250,7 +250,7 @@
         aria-label="Bold"
         onclick={() => wrapSelection(view, '**', '**', 'bold text')}
       >
-        <Bold size={14} />
+        <Bold size={14} strokeWidth={1.65} />
       </button>
       <button
         type="button"
@@ -259,7 +259,7 @@
         aria-label="Italic"
         onclick={() => wrapSelection(view, '*', '*', 'italic text')}
       >
-        <Italic size={14} />
+        <Italic size={14} strokeWidth={1.65} />
       </button>
       <button
         type="button"
@@ -268,7 +268,7 @@
         aria-label="Strikethrough"
         onclick={() => wrapSelection(view, '~~', '~~', 'text')}
       >
-        <Strikethrough size={14} />
+        <Strikethrough size={14} strokeWidth={1.65} />
       </button>
       <div class="ink-topbar-divider" aria-hidden="true"></div>
       <button
@@ -278,7 +278,7 @@
         aria-label="Bullet list"
         onclick={() => prefixCurrentLines(view, '- ')}
       >
-        <List size={15} />
+        <List size={15} strokeWidth={1.65} />
       </button>
       <button
         type="button"
@@ -287,7 +287,7 @@
         aria-label="Numbered list"
         onclick={() => prefixCurrentLines(view, '1. ')}
       >
-        <ListOrdered size={15} />
+        <ListOrdered size={15} strokeWidth={1.65} />
       </button>
       <button
         type="button"
@@ -296,7 +296,7 @@
         aria-label="Task list"
         onclick={() => prefixCurrentLines(view, '- [ ] ')}
       >
-        <CheckSquare size={14} />
+        <CheckSquare size={14} strokeWidth={1.65} />
       </button>
       <button
         type="button"
@@ -305,7 +305,7 @@
         aria-label="Blockquote"
         onclick={() => prefixCurrentLines(view, '> ')}
       >
-        <Quote size={14} />
+        <Quote size={14} strokeWidth={1.65} />
       </button>
       <button
         type="button"
@@ -314,7 +314,7 @@
         aria-label="Code block"
         onclick={() => insertCodeBlock(view)}
       >
-        <Code size={15} />
+        <Code size={15} strokeWidth={1.65} />
       </button>
       <div class="ink-topbar-divider" aria-hidden="true"></div>
       <button
@@ -324,7 +324,7 @@
         aria-label="Insert link"
         onclick={onOpenLinkModal}
       >
-        <Link2 size={15} />
+        <Link2 size={15} strokeWidth={1.65} />
       </button>
       <button
         type="button"
@@ -333,7 +333,7 @@
         aria-label="Insert image"
         onclick={onOpenImageModal}
       >
-        <Image size={15} />
+        <Image size={15} strokeWidth={1.65} />
       </button>
       <button
         type="button"
@@ -342,7 +342,7 @@
         aria-label="Find and replace"
         onclick={() => view && openSearchPanel(view)}
       >
-        <Search size={14} />
+        <Search size={14} strokeWidth={1.65} />
       </button>
     </div>
 

@@ -52,7 +52,7 @@
       title="Toggle sidebar"
       onclick={onToggleSidebar}
     >
-      <PanelLeft size={16} />
+      <PanelLeft size={16} strokeWidth={1.65} />
     </button>
 
     <div class="ink-topbar-divider" aria-hidden="true"></div>
@@ -70,7 +70,7 @@
       title="New document (Ctrl/Cmd+N)"
       onclick={onNew}
     >
-      <FilePlus2 size={15} />
+      <FilePlus2 size={15} strokeWidth={1.65} />
     </button>
     <button
       type="button"
@@ -79,7 +79,7 @@
       title="Open document (Ctrl/Cmd+O)"
       onclick={onOpen}
     >
-      <FolderOpen size={15} />
+      <FolderOpen size={15} strokeWidth={1.65} />
     </button>
     <button
       type="button"
@@ -89,7 +89,7 @@
       disabled={!activeDoc}
       onclick={onSave}
     >
-      <Save size={15} />
+      <Save size={15} strokeWidth={1.65} />
     </button>
   </div>
 
@@ -120,7 +120,7 @@
         title="Editor only"
         onclick={() => onSetMode('editor')}
       >
-        <PenLine size={13} />
+        <PenLine size={13} strokeWidth={1.65} />
         <span class="ink-hide-sm">Write</span>
       </button>
       <button
@@ -129,7 +129,7 @@
         title="Split view"
         onclick={() => onSetMode('split')}
       >
-        <Columns2 size={13} />
+        <Columns2 size={13} strokeWidth={1.65} />
         <span class="ink-hide-sm">Split</span>
       </button>
       <button
@@ -138,7 +138,7 @@
         title="Preview only"
         onclick={() => onSetMode('preview')}
       >
-        <Eye size={13} />
+        <Eye size={13} strokeWidth={1.65} />
         <span class="ink-hide-sm">Read</span>
       </button>
     </div>
@@ -152,7 +152,7 @@
       title={`Theme: ${themeName} (click to cycle)`}
       onclick={onCycleTheme}
     >
-      <Palette size={15} />
+      <Palette size={15} strokeWidth={1.65} />
     </button>
 
     <button
@@ -163,7 +163,7 @@
       disabled={!activeDoc}
       onclick={onOpenExport}
     >
-      <Download size={15} />
+      <Download size={15} strokeWidth={1.65} />
     </button>
 
     <button
@@ -173,7 +173,7 @@
       title="Keyboard shortcuts"
       onclick={onOpenShortcuts}
     >
-      <Keyboard size={15} />
+      <Keyboard size={15} strokeWidth={1.65} />
     </button>
 
     <button
@@ -185,9 +185,9 @@
       onclick={onToggleCompact}
     >
       {#if compactMode}
-        <PanelTopOpen size={15} />
+        <PanelTopOpen size={15} strokeWidth={1.65} />
       {:else}
-        <PanelTopClose size={15} />
+        <PanelTopClose size={15} strokeWidth={1.65} />
       {/if}
     </button>
 
@@ -200,9 +200,9 @@
       onclick={onToggleFocus}
     >
       {#if focusMode}
-        <Minimize2 size={15} />
+        <Minimize2 size={15} strokeWidth={1.65} />
       {:else}
-        <Maximize2 size={15} />
+        <Maximize2 size={15} strokeWidth={1.65} />
       {/if}
     </button>
 
@@ -214,7 +214,7 @@
       title="Customize paper, theme, and typography"
       onclick={onToggleCustomize}
     >
-      <SlidersHorizontal size={15} />
+      <SlidersHorizontal size={15} strokeWidth={1.65} />
     </button>
   </div>
 </header>

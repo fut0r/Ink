@@ -4,7 +4,7 @@
 
 If you discover a security vulnerability in Ink (such as XSS in Markdown rendering, unsafe file path handling, or Tauri capability issues), please report it privately instead of opening a public issue:
 
-- **Email:** `zyadmohamed343@gmail.com`
+- **Email:** `fut0r@ornyx.org`
 
 Include reproduction steps, affected version, and impact if known.
 

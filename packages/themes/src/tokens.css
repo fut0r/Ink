@@ -8,7 +8,8 @@
   font-display: swap;
 }
 
-:root {
+:root,
+[data-theme='classic-paper'] {
   /* Classic Paper (Default) */
   --ink-bg: #f5f0e6;
   --ink-paper: #faf7ef;

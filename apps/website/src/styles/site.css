@@ -27,14 +27,20 @@ html {
   html.is-theme-switching body,
   html.is-theme-switching .site-header,
   html.is-theme-switching .mobile-nav,
+  html.is-theme-switching .mobile-nav-inner a,
   html.is-theme-switching .hero,
   html.is-theme-switching .section,
+  html.is-theme-switching .feature-item,
+  html.is-theme-switching .paper-demo-group,
+  html.is-theme-switching .paper-chip,
   html.is-theme-switching .download-card,
+  html.is-theme-switching .download-icon,
   html.is-theme-switching .theme-tabs,
   html.is-theme-switching .tab-glider,
   html.is-theme-switching .theme-tab,
   html.is-theme-switching .btn,
   html.is-theme-switching .theme-btn,
+  html.is-theme-switching .mobile-nav-toggle,
   html.is-theme-switching .shot-frame,
   html.is-theme-switching .site-footer {
     transition:
@@ -83,10 +89,12 @@ a:focus-visible {
   position: sticky;
   top: 0;
   z-index: 40;
+  background: var(--ink-bg);
   background: color-mix(in srgb, var(--ink-bg) 92%, transparent);
   -webkit-backdrop-filter: blur(12px) saturate(1.06);
   backdrop-filter: blur(12px) saturate(1.06);
-  border-bottom: 1px solid color-mix(in srgb, var(--ink-border) 90%, transparent);
+  border-bottom: 1px solid var(--ink-border);
+  border-bottom-color: color-mix(in srgb, var(--ink-border) 90%, transparent);
   box-shadow: var(--ink-surface-highlight);
 }
 
@@ -149,6 +157,7 @@ a:focus-visible {
   padding: 5px 10px;
   border: 1px solid var(--ink-border);
   border-radius: 5px;
+  background: var(--ink-paper);
   background: color-mix(in srgb, var(--ink-paper) 94%, transparent);
   color: var(--ink-text);
   font-size: 12.5px;
@@ -188,6 +197,7 @@ a:focus-visible {
   padding: 0;
   border: 1px solid var(--ink-border);
   border-radius: 5px;
+  background: var(--ink-paper);
   background: color-mix(in srgb, var(--ink-paper) 94%, transparent);
   color: var(--ink-text);
   cursor: pointer;
@@ -220,16 +230,30 @@ a:focus-visible {
 }
 
 .mobile-nav {
-  border-top: 1px solid color-mix(in srgb, var(--ink-border) 88%, transparent);
-  background: color-mix(in srgb, var(--ink-bg) 96%, transparent);
-  -webkit-backdrop-filter: blur(14px) saturate(1.06);
-  backdrop-filter: blur(14px) saturate(1.06);
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  z-index: 39;
+  max-height: calc(100dvh - 60px);
+  overflow-y: auto;
+  border-top: 1px solid var(--ink-border);
+  border-top-color: color-mix(in srgb, var(--ink-border) 88%, transparent);
+  border-bottom: 1px solid var(--ink-border);
+  border-bottom-color: color-mix(in srgb, var(--ink-border) 90%, transparent);
+  background: var(--ink-bg);
   box-shadow: var(--ink-elevation-md);
   opacity: 0;
   transform: translateY(-6px);
   transition:
     opacity var(--ink-duration-popover) var(--ink-ease),
     transform var(--ink-duration-popover) var(--ink-ease);
+}
+
+@media (min-width: 821px) {
+  .mobile-nav {
+    display: none;
+  }
 }
 
 .mobile-nav.is-open {

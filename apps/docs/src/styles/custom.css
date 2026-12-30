@@ -55,6 +55,7 @@ h1#_top,
 
 /* Subtle acrylic chrome matching the Ink app and website */
 header.header {
+  background: var(--sl-color-bg-nav);
   background: color-mix(in srgb, var(--sl-color-bg-nav) 92%, transparent);
   -webkit-backdrop-filter: blur(12px) saturate(1.06);
   backdrop-filter: blur(12px) saturate(1.06);

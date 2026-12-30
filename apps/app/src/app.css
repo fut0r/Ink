@@ -459,18 +459,14 @@ textarea:focus-visible,
 
 .ink-editor-toolbar {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 2px;
+  row-gap: 2px;
   padding: 5px 10px;
   border-bottom: 1px solid color-mix(in srgb, var(--ink-border) 70%, transparent);
   background: color-mix(in srgb, var(--ink-paper) 94%, var(--ink-surface));
-  overflow-x: auto;
-  scrollbar-width: none;
   flex-shrink: 0;
-}
-
-.ink-editor-toolbar::-webkit-scrollbar {
-  display: none;
 }
 
 .ink-editor-host {

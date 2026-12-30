@@ -2,6 +2,15 @@ name: Desktop Builds
 
 on:
   workflow_dispatch:
+    inputs:
+      attach_run_id:
+        description: 'Optional existing Desktop Builds run ID to attach to a release (skips rebuild)'
+        required: false
+        type: string
+      release_tag:
+        description: 'Release tag to attach artifacts to (e.g. v1.0.0)'
+        required: false
+        type: string
   push:
     tags:
       - 'v*'
@@ -11,6 +20,7 @@ permissions:
 
 jobs:
   build-tauri:
+    if: ${{ !inputs.attach_run_id }}
     strategy:
       fail-fast: false
       matrix:
@@ -64,3 +74,25 @@ jobs:
             apps/desktop/src-tauri/target/release/bundle/deb/*.deb
             apps/desktop/src-tauri/target/release/bundle/appimage/*.AppImage
           if-no-files-found: warn
+
+  attach-release:
+    if: ${{ always() && (inputs.attach_run_id || (startsWith(github.ref, 'refs/tags/v') && needs.build-tauri.result == 'success')) }}
+    needs: build-tauri
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - name: Download installers and attach to GitHub Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
+          RUN_ID: ${{ inputs.attach_run_id || github.run_id }}
+          TAG: ${{ inputs.release_tag || github.ref_name }}
+        run: |
+          mkdir -p /tmp/ink-release
+          gh run download "$RUN_ID" --repo "$REPO" --dir /tmp/ink-release
+          find /tmp/ink-release -type f \( -name '*.exe' -o -name '*.msi' -o -name '*.dmg' -o -name '*.deb' -o -name '*.AppImage' \) -print | while read -r file; do
+            echo "Uploading $file to $TAG..."
+            gh release upload "$TAG" "$file" --repo "$REPO" --clobber
+          done

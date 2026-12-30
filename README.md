@@ -105,3 +105,7 @@ Third-party npm/Cargo dependencies retain their own respective licenses. See [as
 ## Contributing
 
 See [CONTRIBUTING.md](CONTRIBUTING.md), [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md), and [SECURITY.md](SECURITY.md).
+
+# Creator
+
+Ink is made by **Zyad Mohamed (fut0r)** <https://fut0r.arabdev.site> <https://github.com/fut0r> `fut0r@ornyx.org`

@@ -1,6 +1,6 @@
 # Ink
 
-<p align="center">
+<p align="left">
   <img src="assets/branding/favicon.svg" alt="Ink logo" width="96" height="96">
 </p>
 

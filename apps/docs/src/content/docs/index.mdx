@@ -3,7 +3,8 @@ title: Introduction
 description: A quiet, local-first, paper-inspired Markdown writing application.
 ---
 
-import { Card, CardGrid, LinkCard, Aside } from '@astrojs/starlight/components';
+import { LinkCard, Aside } from '@astrojs/starlight/components';
+import DocIcon from '../../components/DocIcon.astro';
 
 **Ink** is an open-source Markdown editor built around a calm, paper-inspired writing experience.
 
@@ -15,24 +16,40 @@ _Ink running in split view with the Classic Paper theme, cotton grain texture, a
 
 ## What makes Ink quiet and tactile
 
-<CardGrid>
-  <Card title="Paper-first writing" icon="open-book">
-    Warm themes, organic CSS paper grain, ambient desk lighting, and Write / Split / Read views keep
-    your prose central.
-  </Card>
-  <Card title="Refined motion & controls" icon="setting">
-    Subtle acrylic blur on secondary panels, smooth sidebar and drawer transitions, gentle theme
-    cross-fades, and optional Compact Mode.
-  </Card>
-  <Card title="Complete customization" icon="sun">
-    Independent fonts, colors, paper textures, margins, shadows, and global vs per-document
-    overrides.
-  </Card>
-  <Card title="Local-first privacy" icon="approve-check">
-    Zero analytics, zero telemetry, and no automatic uploads. Plain `.md` files on desktop and
-    IndexedDB offline storage on the web.
-  </Card>
-</CardGrid>
+<div class="ink-doc-cards">
+  <div class="ink-doc-card">
+    <DocIcon name="book" size={20} framed />
+    <h3>Paper-first writing</h3>
+    <p>
+      Warm themes, organic CSS paper grain, ambient desk lighting, and Write / Split / Read views
+      keep your prose central.
+    </p>
+  </div>
+  <div class="ink-doc-card">
+    <DocIcon name="sliders" size={20} framed />
+    <h3>Refined motion &amp; controls</h3>
+    <p>
+      Subtle acrylic blur on secondary panels, smooth sidebar and drawer transitions, gentle theme
+      cross-fades, and optional Compact Mode.
+    </p>
+  </div>
+  <div class="ink-doc-card">
+    <DocIcon name="palette" size={20} framed />
+    <h3>Complete customization</h3>
+    <p>
+      Independent fonts, colors, paper textures, margins, shadows, and global vs per-document
+      overrides.
+    </p>
+  </div>
+  <div class="ink-doc-card">
+    <DocIcon name="shield" size={20} framed />
+    <h3>Local-first privacy</h3>
+    <p>
+      Zero analytics, zero telemetry, and no automatic uploads. Plain <code>.md</code> files on
+      desktop and IndexedDB offline storage on the web.
+    </p>
+  </div>
+</div>
 
 ## Principles
 
@@ -51,7 +68,7 @@ Ink uses one shared Svelte 5 application (`apps/app`) packaged both as a web app
   Started](./getting-started/) to create your first document.
 </Aside>
 
-<CardGrid>
+<div class="ink-doc-links">
   <LinkCard
     title="Interface Overview"
     href="./interface-overview/"
@@ -62,4 +79,4 @@ Ink uses one shared Svelte 5 application (`apps/app`) packaged both as a web app
     href="./page-customization/"
     description="Paper grain, acrylic blur, ambient background, and layout guides."
   />
-</CardGrid>
+</div>

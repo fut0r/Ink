@@ -27,6 +27,125 @@ const MIME = {
   '.json': 'application/json',
 };
 
+const SAMPLE_DOCS = [
+  {
+    id: 'shot-essay',
+    title: 'On Quiet Writing.md',
+    content: `# On Quiet Writing
+
+*Notes on clarity, rhythm, and keeping the desk clear.*
+
+Most writing tools ask you to configure a workspace before you write a single sentence. Ink starts with the opposite bet: a sheet of warm paper, comfortable serif type, and nothing competing for your attention.
+
+## Why paper still matters
+
+When the margin feels generous and the text rests softly against an off-white page, revision stops feeling like debugging.
+
+> "Your Words. Your Paper. Your Ink."
+
+## A simple evening ritual
+
+- Close unrelated tabs and enter Focus Mode
+- Draft freely in plain Markdown without worrying about layout
+- Read the finished sheet once before exporting to PDF
+`,
+    filePath: null,
+    modifiedMs: 0,
+    overrides: null,
+    source: 'local',
+  },
+  {
+    id: 'shot-journal',
+    title: 'Autumn Field Notes.md',
+    content: `# Autumn Field Notes
+
+*Kyoto & Kanazawa — October 2026*
+
+The rain cleared just before five, leaving cedar steps along the temple path darkened to the color of espresso.
+
+## Reading on the train
+
+Finished two chapters of *In Praise of Shadows* between Nagoya and Kanazawa. The afternoon light turned the paper cover almost amber.
+
+## Weekend checklist
+
+- [x] Pick up a new notebook near Sanjo Street
+- [x] Press ginkgo leaves inside the back pocket
+- [ ] Transcribe morning café sketches into Markdown
+- [ ] Export travel log as a standalone HTML booklet
+
+| Stop | Weather | Highlight |
+| :--- | :--- | :--- |
+| Arashiyama | Light mist | Bamboo grove at 6:30 AM |
+| Kanazawa | Clear, 16°C | Kenroku-en tea house |
+| Takayama | Crisp wind | Morning market persimmons |
+`,
+    filePath: null,
+    modifiedMs: 0,
+    overrides: null,
+    source: 'local',
+  },
+  {
+    id: 'shot-notes',
+    title: 'API & Release Notes.md',
+    content: `# API & Release Notes
+
+*Ink 1.0.0 — Local storage & Markdown pipeline*
+
+Documents stay plain \`.md\` files. In the browser build, Ink persists notes, images, and imported fonts inside IndexedDB with zero network calls.
+
+## Sanitized rendering pipeline
+
+\`\`\`js
+export function renderMarkdown(source) {
+  return unified()
+    .use(remarkParse)
+    .use(remarkGfm)
+    .use(remarkRehype)
+    .use(rehypeSanitize, inkSchema)
+    .use(rehypeHighlight)
+    .use(rehypeStringify)
+    .processSync(source);
+}
+\`\`\`
+
+## Export targets
+
+| Format | Notes |
+| :--- | :--- |
+| \`.md\` | Preserves exact Markdown source and relative image paths |
+| \`.html\` | Standalone styled sheet with embedded local assets |
+| \`PDF\` | Uses Ink's print stylesheet via the system dialog |
+`,
+    filePath: null,
+    modifiedMs: 0,
+    overrides: null,
+    source: 'local',
+  },
+  {
+    id: 'shot-morning',
+    title: 'Morning Pages.md',
+    content: `# Morning Pages
+
+*Sunday, 7:15 AM — quiet kitchen, strong coffee.*
+
+Before the day asks for decisions, twenty minutes of unedited sentences settles the noise.
+
+## Lines worth keeping
+
+- Slow starts rarely waste the morning.
+- Short paragraphs breathe better on screen and in print.
+- Keep notes ordinary and portable; future-you will thank you.
+
+> "Simplicity is not the absence of thought — it is the result of it."
+`,
+    filePath: null,
+    modifiedMs: 0,
+    overrides: null,
+    source: 'local',
+  },
+];
+
 const EDGE_PATHS = [
   'C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe',
   'C:\\Program Files\\Microsoft\\Edge\\Application\\msedge.exe',
@@ -135,6 +254,15 @@ async function main() {
     return res.result?.value;
   };
 
+  const selectDoc = async (title) => {
+    await evalJs(`(() => {
+      const items = Array.from(document.querySelectorAll('.ink-doc-item button'));
+      const btn = items.find(b => b.textContent?.includes(${JSON.stringify(title)}));
+      btn?.click();
+    })()`);
+    await sleep(320);
+  };
+
   const capture = async (name) => {
     await sleep(300);
     await evalJs(
@@ -158,10 +286,34 @@ async function main() {
       deviceScaleFactor: 1,
       mobile: false,
     });
-    await send('Page.navigate', { url: appUrl });
-    await sleep(1600);
 
-    // Wait for fonts & verify Flux Regular loaded
+    // Boot once so IndexedDB schema is initialized, then seed distinct sample documents
+    await send('Page.navigate', { url: appUrl });
+    await sleep(1000);
+    await evalJs(`(async () => {
+      const docs = ${JSON.stringify(SAMPLE_DOCS)};
+      const now = Date.now();
+      await new Promise((resolve, reject) => {
+        const req = indexedDB.open('ink-local-db', 1);
+        req.onerror = () => reject(req.error);
+        req.onsuccess = () => {
+          const db = req.result;
+          const tx = db.transaction(['documents', 'kv'], 'readwrite');
+          const store = tx.objectStore('documents');
+          store.clear();
+          docs.forEach((doc, idx) => {
+            store.put({ ...doc, createdAt: now - idx * 60000, updatedAt: now - idx * 60000 });
+          });
+          tx.objectStore('kv').put({ key: 'activeDocId', value: docs[0].id });
+          tx.oncomplete = () => resolve();
+          tx.onerror = () => reject(tx.error);
+        };
+      });
+    })()`);
+
+    await send('Page.reload', { ignoreCache: true });
+    await sleep(1500);
+
     const info = await evalJs(`(async () => {
       await document.fonts.ready;
       const loaded = Array.from(document.fonts).filter(f => f.status === 'loaded').map(f => f.family);
@@ -176,7 +328,8 @@ async function main() {
     })()`);
     console.log('App smoke check:', JSON.stringify(info, null, 2));
 
-    // 1. Classic Paper (default)
+    // 1. Classic Paper (Hero): "On Quiet Writing.md"
+    await selectDoc('On Quiet Writing.md');
     await capture('classic-paper');
 
     // Verify writing content NEVER has backdrop-filter blur
@@ -207,28 +360,36 @@ async function main() {
       throw new Error('Blur filter detected on writing content surface!');
     }
 
-    // 2. Aged Paper (click theme cycle button once)
+    // 2. Aged Paper: "Autumn Field Notes.md"
     await evalJs(`document.querySelector('button[aria-label^="Switch theme"]')?.click()`);
     await sleep(360);
+    await selectDoc('Autumn Field Notes.md');
     await capture('aged-paper');
 
-    // 3. Ink Dark (click theme cycle button again)
+    // 3. Ink Dark: "API & Release Notes.md"
     await evalJs(`document.querySelector('button[aria-label^="Switch theme"]')?.click()`);
     await sleep(360);
+    await selectDoc('API & Release Notes.md');
     await capture('ink-dark');
 
-    // 4. Back to Classic Paper + open Customization panel (General tab)
+    // 4. Customization (Paper tab): Classic Paper + "On Quiet Writing.md"
     await evalJs(`document.querySelector('button[aria-label^="Switch theme"]')?.click()`);
     await sleep(360);
+    await selectDoc('On Quiet Writing.md');
     await evalJs(`document.querySelector('button[aria-label="Page customization"]')?.click()`);
     await sleep(300);
-    await capture('customization');
-
-    // 5. Typography tab inside Customization panel
     await evalJs(`(() => {
       const tabs = Array.from(document.querySelectorAll('.ink-tab-trigger'));
-      const typeTab = tabs.find(t => t.textContent?.trim() === 'Type');
-      typeTab?.click();
+      tabs.find(t => t.textContent?.trim() === 'Paper')?.click();
+    })()`);
+    await sleep(260);
+    await capture('customization');
+
+    // 5. Typography tab: "Morning Pages.md"
+    await selectDoc('Morning Pages.md');
+    await evalJs(`(() => {
+      const tabs = Array.from(document.querySelectorAll('.ink-tab-trigger'));
+      tabs.find(t => t.textContent?.trim() === 'Type')?.click();
     })()`);
     await sleep(260);
     await capture('typography-tab');
@@ -239,7 +400,8 @@ async function main() {
     );
     await sleep(300);
 
-    // 6. Compact Mode ON
+    // 6. Compact Mode ON: "Autumn Field Notes.md"
+    await selectDoc('Autumn Field Notes.md');
     await evalJs(`document.querySelector('button[aria-label="Enable compact mode"]')?.click()`);
     await sleep(260);
     const compactOn = await evalJs(`document.documentElement.dataset.compact`);
@@ -250,7 +412,8 @@ async function main() {
     await evalJs(`document.querySelector('button[aria-label="Disable compact mode"]')?.click()`);
     await sleep(260);
 
-    // 7. Focus Mode ON
+    // 7. Focus Mode ON: "On Quiet Writing.md"
+    await selectDoc('On Quiet Writing.md');
     await evalJs(`document.querySelector('button[aria-label="Enter focus mode"]')?.click()`);
     await sleep(320);
     await capture('focus-mode');
@@ -259,7 +422,7 @@ async function main() {
     await evalJs(`document.querySelector('button[aria-label="Exit focus mode"]')?.click()`);
     await sleep(320);
 
-    // 8. Export Modal (with subtle acrylic overlay + entrance/exit animation check)
+    // 8. Export Modal over acrylic blur
     await evalJs(`document.querySelector('button[aria-label="Export document"]')?.click()`);
     await sleep(320);
     await capture('export-modal');
@@ -281,10 +444,9 @@ async function main() {
     })()`);
     await sleep(300);
 
-    // 10. Verify live preview rendered & XSS blocked
     const xssTest = await evalJs(`(() => {
       const html = document.querySelector('.ink-prose')?.innerHTML || '';
-      return { hasScript: html.includes('<script'), hasH1: html.includes('Welcome to Ink') };
+      return { hasScript: html.includes('<script'), hasH1: html.includes('On Quiet Writing') };
     })()`);
     console.log('Preview check:', JSON.stringify(xssTest));
 

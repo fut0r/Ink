@@ -95,12 +95,136 @@ header.header {
   font-style: italic;
 }
 
-/* Subtle icon alignment and hover polish */
+/* Subtle icon alignment, warm badge, and hover micro-animations */
 .ink-doc-icon {
   display: inline-block;
   vertical-align: -0.2em;
   color: var(--sl-color-accent);
   flex-shrink: 0;
+  transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ink-doc-icon-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--sl-color-accent) 12%, var(--sl-color-black));
+  border: 1px solid color-mix(in srgb, var(--sl-color-accent) 26%, var(--sl-color-gray-5));
+  color: var(--sl-color-accent);
+  margin-bottom: 0.75rem;
+  box-shadow: 0 2px 6px rgba(41, 37, 31, 0.06);
+  transition:
+    transform 180ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 180ms ease,
+    background-color 180ms ease;
+}
+
+.ink-doc-cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.9rem;
+  margin: 1.25rem 0 1.5rem;
+}
+
+@media (max-width: 600px) {
+  .ink-doc-cards {
+    grid-template-columns: 1fr;
+  }
+}
+
+.ink-doc-card {
+  border: 1px solid var(--sl-color-gray-5);
+  border-radius: 10px;
+  padding: 1.15rem 1.2rem;
+  background: var(--sl-color-black);
+  margin-top: 0 !important;
+  transition:
+    border-color 180ms ease,
+    transform 180ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 180ms ease;
+}
+
+.ink-doc-card:hover {
+  border-color: color-mix(in srgb, var(--sl-color-accent) 55%, var(--sl-color-gray-5));
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(41, 37, 31, 0.07);
+}
+
+.ink-doc-card:hover .ink-doc-icon-badge {
+  background: color-mix(in srgb, var(--sl-color-accent) 18%, var(--sl-color-black));
+  border-color: color-mix(in srgb, var(--sl-color-accent) 48%, var(--sl-color-gray-5));
+  transform: translateY(-1px);
+}
+
+.ink-doc-card h3 {
+  margin: 0 0 0.35rem !important;
+  font-size: 1.02rem;
+}
+
+.ink-doc-card p {
+  margin: 0 !important;
+  font-size: 0.9rem;
+  color: var(--sl-color-gray-2);
+  line-height: 1.55;
+}
+
+.ink-doc-links {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.85rem;
+  margin-top: 1.25rem;
+}
+
+@media (max-width: 600px) {
+  .ink-doc-links {
+    grid-template-columns: 1fr;
+  }
+}
+
+.ink-doc-icon .luc-knob-a,
+.ink-doc-icon .luc-knob-b,
+.ink-doc-icon .luc-knob-c,
+.ink-doc-icon .luc-check,
+.ink-doc-icon .luc-dl-arrow {
+  transition:
+    transform 240ms cubic-bezier(0.22, 1, 0.36, 1),
+    stroke-dashoffset 320ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ink-doc-icon .luc-check {
+  stroke-dasharray: 12;
+  stroke-dashoffset: 0;
+}
+
+.ink-doc-card:hover .luc-knob-a {
+  transform: translateX(-2px);
+}
+.ink-doc-card:hover .luc-knob-b {
+  transform: translateX(2.5px);
+}
+.ink-doc-card:hover .luc-knob-c {
+  transform: translateX(-1.5px);
+}
+.ink-doc-card:hover .ink-doc-icon-palette {
+  transform: rotate(-14deg);
+}
+.ink-doc-card:hover .ink-doc-icon-book {
+  transform: scale(1.06);
+}
+.ink-doc-card:hover .luc-check {
+  animation: inkCheckDraw 360ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes inkCheckDraw {
+  0% {
+    stroke-dashoffset: 12;
+  }
+  100% {
+    stroke-dashoffset: 0;
+  }
 }
 
 .ink-platform-row {
@@ -147,11 +271,27 @@ header.header {
 
 /* Smooth reduced-motion respect */
 @media (prefers-reduced-motion: reduce) {
-  .ink-platform-chip {
+  .ink-platform-chip,
+  .ink-doc-card,
+  .ink-doc-icon-badge,
+  .ink-doc-icon,
+  .ink-doc-icon .luc-knob-a,
+  .ink-doc-icon .luc-knob-b,
+  .ink-doc-icon .luc-knob-c,
+  .ink-doc-icon .luc-check,
+  .ink-doc-icon .luc-dl-arrow {
     transition: none;
+    animation: none;
   }
 
-  .ink-platform-chip:hover {
+  .ink-platform-chip:hover,
+  .ink-doc-card:hover,
+  .ink-doc-card:hover .ink-doc-icon-badge,
+  .ink-doc-card:hover .luc-knob-a,
+  .ink-doc-card:hover .luc-knob-b,
+  .ink-doc-card:hover .luc-knob-c,
+  .ink-doc-card:hover .ink-doc-icon-palette,
+  .ink-doc-card:hover .ink-doc-icon-book {
     transform: none;
   }
 }

@@ -643,13 +643,100 @@ a:focus-visible {
 .feature-icon {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 11px;
+  background: color-mix(in srgb, var(--ink-accent) 11%, var(--ink-paper));
+  border: 1px solid color-mix(in srgb, var(--ink-accent) 28%, var(--ink-border));
   color: var(--ink-accent);
-  margin-bottom: 12px;
-  transition: transform var(--ink-duration) var(--ink-ease);
+  margin-bottom: 14px;
+  box-shadow: var(--ink-elevation-sm);
+  transition:
+    transform var(--ink-duration) var(--ink-ease),
+    background-color var(--ink-duration) var(--ink-ease),
+    border-color var(--ink-duration) var(--ink-ease),
+    box-shadow var(--ink-duration) var(--ink-ease);
+}
+
+.feature-icon svg {
+  transition: transform 240ms var(--ink-ease);
+}
+
+.feature-icon .luc-knob-a,
+.feature-icon .luc-knob-b,
+.feature-icon .luc-knob-c,
+.feature-icon .luc-eye-pupil,
+.feature-icon .luc-img-sun,
+.feature-icon .luc-img-peak {
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: transform 260ms var(--ink-ease);
+}
+
+.feature-icon .luc-check {
+  stroke-dasharray: 14;
+  stroke-dashoffset: 0;
 }
 
 .feature-item:hover .feature-icon {
-  transform: translateY(-1.5px);
+  transform: translateY(-2px);
+  background: color-mix(in srgb, var(--ink-accent) 16%, var(--ink-paper));
+  border-color: color-mix(in srgb, var(--ink-accent) 50%, var(--ink-border));
+  box-shadow: 0 6px 18px color-mix(in srgb, var(--ink-accent) 14%, transparent);
+}
+
+.feature-item:hover .luc-pen {
+  transform: rotate(-8deg) translate(1px, -1px);
+}
+
+.feature-item:hover .luc-eye-pupil {
+  transform: scale(1.22);
+}
+
+.feature-item:hover .luc-type {
+  transform: translateY(-1.5px) scale(1.06);
+}
+
+.feature-item:hover .luc-knob-a {
+  transform: translateX(-2.5px);
+}
+
+.feature-item:hover .luc-knob-b {
+  transform: translateX(3px);
+}
+
+.feature-item:hover .luc-knob-c {
+  transform: translateX(-2px);
+}
+
+.feature-item:hover .luc-img-sun {
+  transform: translate(1.2px, -1px);
+}
+
+.feature-item:hover .luc-img-peak {
+  transform: translateY(-1px);
+}
+
+.feature-item:hover .luc-check {
+  animation: inkStrokeDraw 380ms var(--ink-ease);
+}
+
+@keyframes inkStrokeDraw {
+  0% {
+    stroke-dashoffset: 14;
+  }
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+.icon-github {
+  transition: transform var(--ink-duration) var(--ink-ease);
+}
+
+.nav-link-icon:hover .icon-github {
+  transform: scale(1.1);
 }
 
 .feature-item h3 {

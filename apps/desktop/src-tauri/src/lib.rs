@@ -47,6 +47,35 @@ fn has_allowed_ext(path: &Path, allowed: &[&str]) -> bool {
         .unwrap_or(false)
 }
 
+fn is_windows_reserved_name(name: &str) -> bool {
+    let stem = name.split('.').next().unwrap_or(name).to_ascii_uppercase();
+    matches!(
+        stem.as_str(),
+        "CON"
+            | "PRN"
+            | "AUX"
+            | "NUL"
+            | "COM1"
+            | "COM2"
+            | "COM3"
+            | "COM4"
+            | "COM5"
+            | "COM6"
+            | "COM7"
+            | "COM8"
+            | "COM9"
+            | "LPT1"
+            | "LPT2"
+            | "LPT3"
+            | "LPT4"
+            | "LPT5"
+            | "LPT6"
+            | "LPT7"
+            | "LPT8"
+            | "LPT9"
+    )
+}
+
 fn sanitize_single_segment(name: &str, fallback: &str) -> String {
     let cleaned: String = name
         .chars()
@@ -59,6 +88,8 @@ fn sanitize_single_segment(name: &str, fallback: &str) -> String {
     let trimmed = cleaned.trim().trim_matches('.');
     if trimmed.is_empty() || trimmed == "." || trimmed == ".." {
         fallback.to_string()
+    } else if is_windows_reserved_name(trimmed) {
+        format!("{trimmed}-file")
     } else {
         trimmed.to_string()
     }

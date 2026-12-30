@@ -31,7 +31,7 @@ Ink is a local-first Markdown editor designed around the feel of writing on pape
 
 ## Getting Started
 
-- Write freely on the left, or switch to **Editor**, **Preview**, or **Split** view from the top bar.
+- Write freely on the left, or switch to **Write**, **Split**, or **Read** view from the top bar.
 - Open **Customize** to adjust themes, paper texture, margins, page width, and typography for all documents or just this one.
 - Press \`Ctrl/Cmd + S\` to save, \`Ctrl/Cmd + B\` for bold, \`Ctrl/Cmd + I\` for italic, and \`Ctrl/Cmd + K\` to insert a link.
 - Paste or drag an image directly into the editor to embed it.

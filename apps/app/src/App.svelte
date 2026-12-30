@@ -837,7 +837,9 @@
           documents = [welcome];
           activeId = welcome.id;
         } else {
-          documents = savedDocs;
+          documents = savedDocs.map((d) =>
+            d.source === 'fsa' && !d.fileHandle ? { ...d, source: 'local' } : d
+          );
           activeId =
             savedActiveId && savedDocs.some((d) => d.id === savedActiveId)
               ? savedActiveId

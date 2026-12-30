@@ -21,7 +21,17 @@ jobs:
 
     runs-on: ${{ matrix.platform }}
     steps:
-      - uses: actions/checkout@v4
+      # Native git clone negotiates SHA-256 object format automatically (actions/checkout@v4 fails on SHA-256 repos).
+      - name: Checkout repository
+        shell: bash
+        run: |
+          git clone --no-checkout "https://github.com/${{ github.repository }}.git" .
+          if [ "${{ github.event_name }}" = "pull_request" ]; then
+            git fetch origin "${{ github.ref }}"
+            git checkout FETCH_HEAD
+          else
+            git checkout "${{ github.sha }}"
+          fi
 
       - uses: actions/setup-node@v4
         with:

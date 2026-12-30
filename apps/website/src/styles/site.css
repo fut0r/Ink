@@ -14,22 +14,24 @@ html {
 }
 
 /* Smooth theme switching cross-fade */
-html.is-theme-switching,
-html.is-theme-switching body,
-html.is-theme-switching .site-header,
-html.is-theme-switching .hero,
-html.is-theme-switching .section,
-html.is-theme-switching .download-card,
-html.is-theme-switching .theme-tab,
-html.is-theme-switching .btn,
-html.is-theme-switching .theme-btn,
-html.is-theme-switching .shot-frame,
-html.is-theme-switching .site-footer {
-  transition:
-    background-color var(--ink-duration-slow) var(--ink-ease),
-    color var(--ink-duration-slow) var(--ink-ease),
-    border-color var(--ink-duration-slow) var(--ink-ease),
-    box-shadow var(--ink-duration-slow) var(--ink-ease) !important;
+@media (prefers-reduced-motion: no-preference) {
+  html.is-theme-switching,
+  html.is-theme-switching body,
+  html.is-theme-switching .site-header,
+  html.is-theme-switching .hero,
+  html.is-theme-switching .section,
+  html.is-theme-switching .download-card,
+  html.is-theme-switching .theme-tab,
+  html.is-theme-switching .btn,
+  html.is-theme-switching .theme-btn,
+  html.is-theme-switching .shot-frame,
+  html.is-theme-switching .site-footer {
+    transition:
+      background-color var(--ink-duration-slow) var(--ink-ease),
+      color var(--ink-duration-slow) var(--ink-ease),
+      border-color var(--ink-duration-slow) var(--ink-ease),
+      box-shadow var(--ink-duration-slow) var(--ink-ease) !important;
+  }
 }
 
 body {

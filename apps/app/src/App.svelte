@@ -157,7 +157,11 @@
   $effect(() => {
     const prevTheme = lastAppliedThemeId;
     const nextTheme = effective.themeId;
-    if (prevTheme && prevTheme !== nextTheme) {
+    if (
+      prevTheme &&
+      prevTheme !== nextTheme &&
+      !window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    ) {
       document.documentElement.classList.add('is-theme-switching');
       if (themeSwitchTimer) clearTimeout(themeSwitchTimer);
       themeSwitchTimer = setTimeout(() => {
@@ -752,10 +756,12 @@
       ) {
         return;
       }
-      if (customizeOpen) {
-        customizeOpen = false;
-      } else if (focusMode) {
+      if (focusMode) {
         focusMode = false;
+      } else if (customizeVisible) {
+        customizeOpen = false;
+      } else if (sidebarVisible && window.matchMedia('(max-width: 960px)').matches) {
+        updateGlobal('editor', 'sidebarOpen', false);
       }
       return;
     }
@@ -929,18 +935,18 @@
   />
 
   <main class="ink-workspace">
-    {#if sidebarVisible || customizeVisible}
-      <button
-        type="button"
-        class="ink-panel-scrim"
-        aria-label="Close open panel"
-        tabindex="-1"
-        onclick={() => {
-          if (sidebarVisible) updateGlobal('editor', 'sidebarOpen', false);
-          if (customizeVisible) customizeOpen = false;
-        }}
-      ></button>
-    {/if}
+    <button
+      type="button"
+      class="ink-panel-scrim"
+      class:is-open={sidebarVisible || customizeVisible}
+      aria-label="Close open panel"
+      aria-hidden={!(sidebarVisible || customizeVisible)}
+      tabindex="-1"
+      onclick={() => {
+        if (sidebarVisible) updateGlobal('editor', 'sidebarOpen', false);
+        if (customizeVisible) customizeOpen = false;
+      }}
+    ></button>
 
     <div
       class="ink-sidebar-slot"

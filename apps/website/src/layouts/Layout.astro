@@ -94,7 +94,7 @@ const {
 
       function apply(i, animate = false) {
         const t = order[i];
-        if (animate) {
+        if (animate && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
           root.classList.add('is-theme-switching');
           if (switchTimer) clearTimeout(switchTimer);
           switchTimer = setTimeout(() => root.classList.remove('is-theme-switching'), 300);

@@ -91,28 +91,30 @@ textarea:focus-visible,
 }
 
 /* Smooth theme cross-fade only during active theme switch (zero idle typing overhead) */
-html.is-theme-switching,
-html.is-theme-switching body,
-html.is-theme-switching .ink-shell,
-html.is-theme-switching .ink-topbar,
-html.is-theme-switching .ink-statusbar,
-html.is-theme-switching .ink-sidebar,
-html.is-theme-switching .ink-drawer,
-html.is-theme-switching .ink-panes,
-html.is-theme-switching .ink-editor-pane,
-html.is-theme-switching .ink-editor-toolbar,
-html.is-theme-switching .ink-preview-pane,
-html.is-theme-switching .ink-paper-sheet,
-html.is-theme-switching .ink-editor-sheet,
-html.is-theme-switching .ink-btn,
-html.is-theme-switching .ink-theme-card,
-html.is-theme-switching .ink-input,
-html.is-theme-switching .ink-select {
-  transition:
-    background-color var(--ink-duration-slow) var(--ink-ease),
-    color var(--ink-duration-slow) var(--ink-ease),
-    border-color var(--ink-duration-slow) var(--ink-ease),
-    box-shadow var(--ink-duration-slow) var(--ink-ease) !important;
+@media (prefers-reduced-motion: no-preference) {
+  html.is-theme-switching,
+  html.is-theme-switching body,
+  html.is-theme-switching .ink-shell,
+  html.is-theme-switching .ink-topbar,
+  html.is-theme-switching .ink-statusbar,
+  html.is-theme-switching .ink-sidebar,
+  html.is-theme-switching .ink-drawer,
+  html.is-theme-switching .ink-panes,
+  html.is-theme-switching .ink-editor-pane,
+  html.is-theme-switching .ink-editor-toolbar,
+  html.is-theme-switching .ink-preview-pane,
+  html.is-theme-switching .ink-paper-sheet,
+  html.is-theme-switching .ink-editor-sheet,
+  html.is-theme-switching .ink-btn,
+  html.is-theme-switching .ink-theme-card,
+  html.is-theme-switching .ink-input,
+  html.is-theme-switching .ink-select {
+    transition:
+      background-color var(--ink-duration-slow) var(--ink-ease),
+      color var(--ink-duration-slow) var(--ink-ease),
+      border-color var(--ink-duration-slow) var(--ink-ease),
+      box-shadow var(--ink-duration-slow) var(--ink-ease) !important;
+  }
 }
 
 .ink-workspace {
@@ -1380,7 +1382,21 @@ html.is-theme-switching .ink-select {
     z-index: 14;
     cursor: default;
     padding: 0;
-    animation: inkOverlayIn 160ms var(--ink-ease);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition:
+      opacity 180ms var(--ink-ease),
+      visibility 0s linear 180ms;
+  }
+
+  .ink-panel-scrim.is-open {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transition:
+      opacity 180ms var(--ink-ease),
+      visibility 0s linear 0s;
   }
 
   .ink-sidebar-slot {

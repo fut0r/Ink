@@ -1,6 +1,7 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import { BRAND } from '@ink/shared';
+const releaseUrl = `${BRAND.repoUrl}/releases/tag/v${BRAND.version}`;
 ---
 
 <Layout>
@@ -13,14 +14,14 @@ import { BRAND } from '@ink/shared';
       </p>
 
       <div class="hero-actions ink-hero-fade" style="--ink-stagger: 2;">
-        <a href="#download" class="btn btn-primary btn-anim-down">
+        <a href="#download" class="btn btn-primary">
           <svg
             width="16"
             height="16"
             viewBox="0 0 24 24"
             fill="none"
             stroke="currentColor"
-            stroke-width="1.65"
+            stroke-width="1.85"
             stroke-linecap="round"
             stroke-linejoin="round"
             aria-hidden="true"
@@ -31,31 +32,15 @@ import { BRAND } from '@ink/shared';
           </svg>
           <span>Download Ink</span>
         </a>
-        <a href="#features" class="btn btn-anim-right">
-          <svg
-            width="16"
-            height="16"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="1.65"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            aria-hidden="true"
-          >
-            <path d="M12 7v14"></path>
-            <path
-              d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"
-            ></path>
-          </svg>
-          <span>Explore Features</span>
+        <a href="#features" class="btn">
+          <span>Explore features</span>
         </a>
       </div>
 
       <figure class="shot-frame ink-reveal" style="--ink-stagger: 1;">
         <img
           src="/screenshots/classic-paper.png"
-          alt="Ink editor open in Classic Paper theme showing Markdown source alongside the rendered paper preview"
+          alt="On Quiet Writing essay open in Ink's Classic Paper theme with Markdown source beside rendered preview"
           width="1280"
           height="800"
         />
@@ -63,6 +48,128 @@ import { BRAND } from '@ink/shared';
     </div>
   </section>
 
+  <!-- Interactive Obsidian-style vertical feature switcher in Ink's warm paper design system -->
+  <section class="section" id="features">
+    <div class="container feature-split">
+      <div class="ink-slide-start">
+        <h2 class="section-title" data-ink-split="section">Write quietly.</h2>
+        <p class="section-lead">
+          Ordinary Markdown files, live sanitized preview, and nothing competing for your attention.
+        </p>
+
+        <div class="vtab-list" id="feature-tabs" role="tablist" aria-label="Core features">
+          <span class="vtab-glider" aria-hidden="true"></span>
+
+          <button
+            type="button"
+            class="vtab-item"
+            role="tab"
+            aria-selected="true"
+            data-shot="/screenshots/focus-mode.png"
+            data-alt="Ink Focus Mode displaying a single centered sheet of warm paper"
+          >
+            <svg
+              class="inline-icon"
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.85"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M12 20h9"></path>
+              <path
+                d="M16.376 3.622a1 1 0 0 1 3.002 3.002L7.368 18.635a2 2 0 0 1-.855.506l-2.872.838a.5.5 0 0 1-.62-.62l.838-2.872a2 2 0 0 1 .506-.854z"
+              ></path>
+            </svg>
+            <span class="vtab-copy">
+              <strong>Distraction-free writing.</strong> Switch between Write, Split, Read, Compact
+              Mode, and a calm Focus Mode that fades the chrome.
+            </span>
+          </button>
+
+          <button
+            type="button"
+            class="vtab-item"
+            role="tab"
+            aria-selected="false"
+            data-shot="/screenshots/ink-dark.png"
+            data-alt="API and Release Notes with syntax-highlighted JavaScript inside Ink Dark theme"
+          >
+            <svg
+              class="inline-icon"
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.85"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path
+                d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"
+              ></path>
+              <circle cx="12" cy="12" r="3"></circle>
+            </svg>
+            <span class="vtab-copy">
+              <strong>Live preview &amp; code.</strong> Remark, Rehype, GFM tables, task lists,
+              syntax-highlighted code blocks, and strict HTML sanitization.
+            </span>
+          </button>
+
+          <button
+            type="button"
+            class="vtab-item"
+            role="tab"
+            aria-selected="false"
+            data-shot="/screenshots/typography-tab.png"
+            data-alt="Morning Pages with Ink's Typography customization tab open"
+          >
+            <svg
+              class="inline-icon"
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.85"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <polyline points="4 7 4 4 20 4 20 7"></polyline>
+              <line x1="9" x2="15" y1="20" y2="20"></line>
+              <line x1="12" x2="12" y1="4" y2="20"></line>
+            </svg>
+            <span class="vtab-copy">
+              <strong>Custom typography.</strong> Set fonts separately for UI, editor, preview body,
+              headings, and code — or import local TTF, OTF, and WOFF2 files.
+            </span>
+          </button>
+        </div>
+      </div>
+
+      <div class="framed-preview ink-slide-end">
+        <div class="framed-inner">
+          <img
+            id="feature-image"
+            class="gallery-img"
+            src="/screenshots/focus-mode.png"
+            alt="Ink Focus Mode displaying a single centered sheet of warm paper"
+            width="1280"
+            height="800"
+          />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Theme & view gallery (defaults to Aged Paper so it never repeats the hero) -->
   <section class="section" id="preview">
     <div class="container">
       <div class="section-header ink-reveal">
@@ -70,8 +177,8 @@ import { BRAND } from '@ink/shared';
           Paper built for reading and writing.
         </h2>
         <p class="section-lead">
-          Switch instantly between Classic Paper, Aged Paper, and Ink Dark — or design your own
-          reusable themes.
+          Switch between Classic Paper, Aged Paper, and Ink Dark — or build your own reusable
+          themes.
         </p>
       </div>
 
@@ -91,7 +198,7 @@ import { BRAND } from '@ink/shared';
           type="button"
           class="theme-tab"
           data-shot="/screenshots/ink-dark.png"
-          data-alt="Release checklist and syntax-highlighted code in Ink Dark theme"
+          data-alt="API and Release Notes in Ink Dark theme"
           aria-pressed="false"
         >
           <span class="tab-swatch" style="background: #222220;" aria-hidden="true"></span>
@@ -100,61 +207,20 @@ import { BRAND } from '@ink/shared';
         <button
           type="button"
           class="theme-tab"
-          data-shot="/screenshots/classic-paper.png"
-          data-alt="On Quiet Writing essay in Classic Paper theme"
+          data-shot="/screenshots/customization.png"
+          data-alt="Ink page customization drawer open beside the live preview"
           aria-pressed="false"
         >
-          <span class="tab-swatch" style="background: #FAF7EF;" aria-hidden="true"></span>
-          <span>Classic Paper</span>
+          <span>Paper Panel</span>
         </button>
         <button
           type="button"
           class="theme-tab"
-          data-shot="/screenshots/typography-tab.png"
-          data-alt="Morning Pages with Ink's Typography customization tab open"
+          data-shot="/screenshots/compact-mode.png"
+          data-alt="Autumn Field Notes in distraction-free Compact Mode"
           aria-pressed="false"
         >
-          <svg
-            width="14"
-            height="14"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="2"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            aria-hidden="true"
-          >
-            <polyline points="4 7 4 4 20 4 20 7"></polyline>
-            <line x1="9" x2="15" y1="20" y2="20"></line>
-            <line x1="12" x2="12" y1="4" y2="20"></line>
-          </svg>
-          <span>Typography</span>
-        </button>
-        <button
-          type="button"
-          class="theme-tab"
-          data-shot="/screenshots/focus-mode.png"
-          data-alt="Ink editor in calm distraction-free Focus Mode"
-          aria-pressed="false"
-        >
-          <svg
-            width="14"
-            height="14"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="2"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            aria-hidden="true"
-          >
-            <polyline points="15 3 21 3 21 9"></polyline>
-            <polyline points="9 21 3 21 3 15"></polyline>
-            <line x1="21" x2="14" y1="3" y2="10"></line>
-            <line x1="3" x2="10" y1="21" y2="14"></line>
-          </svg>
-          <span>Focus Mode</span>
+          <span>Compact Mode</span>
         </button>
         <button
           type="button"
@@ -163,21 +229,6 @@ import { BRAND } from '@ink/shared';
           data-alt="Ink Export Document dialog over subtle acrylic backdrop blur"
           aria-pressed="false"
         >
-          <svg
-            width="14"
-            height="14"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="2"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            aria-hidden="true"
-          >
-            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-            <polyline points="7 10 12 15 17 10"></polyline>
-            <line x1="12" x2="12" y1="15" y2="3"></line>
-          </svg>
           <span>Export</span>
         </button>
       </div>
@@ -195,101 +246,103 @@ import { BRAND } from '@ink/shared';
     </div>
   </section>
 
-  <section class="section" id="features">
-    <div class="container">
-      <div class="section-header ink-reveal">
-        <h2 class="section-title">Simple by default. Capable when needed.</h2>
-        <p class="section-lead">
-          Ordinary Markdown files, live sanitized preview, tactile page controls, and nothing that
-          phones home.
-        </p>
+  <!-- Interactive paper sheet + calm inline feature points -->
+  <section class="section" id="customization">
+    <div class="container custom-split">
+      <div class="paper-demo ink-slide-start" aria-label="Interactive paper texture preview">
+        <div class="paper-demo-controls">
+          <div class="paper-demo-group" role="group" aria-label="Paper texture">
+            <button type="button" class="paper-chip" data-paper-texture="none" aria-pressed="false">
+              Plain
+            </button>
+            <button type="button" class="paper-chip" data-paper-texture="grain" aria-pressed="true">
+              Grain
+            </button>
+            <button type="button" class="paper-chip" data-paper-texture="laid" aria-pressed="false">
+              Laid
+            </button>
+            <button type="button" class="paper-chip" data-paper-texture="dots" aria-pressed="false">
+              Dots
+            </button>
+            <button
+              type="button"
+              class="paper-chip"
+              data-paper-texture="ruled"
+              aria-pressed="false"
+            >
+              Ruled
+            </button>
+          </div>
+          <div class="paper-demo-tones" role="group" aria-label="Paper tone">
+            <button
+              type="button"
+              class="tone-dot"
+              data-paper-theme="classic-paper"
+              data-paper-scheme="light"
+              aria-label="Classic Paper tone"
+              aria-pressed="true"
+              style="background: #FAF7EF;"
+            ></button>
+            <button
+              type="button"
+              class="tone-dot"
+              data-paper-theme="aged-paper"
+              data-paper-scheme="light"
+              aria-label="Aged Paper tone"
+              aria-pressed="false"
+              style="background: #F0E4CE;"
+            ></button>
+            <button
+              type="button"
+              class="tone-dot"
+              data-paper-theme="ink-dark"
+              data-paper-scheme="dark"
+              aria-label="Ink Dark tone"
+              aria-pressed="false"
+              style="background: #222220;"
+            ></button>
+          </div>
+        </div>
+        <div
+          class="paper-sample-wrap"
+          id="paper-demo-scope"
+          data-theme="classic-paper"
+          data-scheme="light"
+        >
+          <div
+            class="paper-sample ink-paper-surface"
+            id="paper-demo-sheet"
+            data-texture="grain"
+            style="--ink-texture-opacity: 0.72;"
+          >
+            <p class="paper-sample-eyebrow">Live paper sample</p>
+            <p class="paper-sample-quote">
+              “A good page stays out of the way until your words belong there.”
+            </p>
+          </div>
+        </div>
       </div>
 
-      <div class="features-grid">
-        <article class="feature-item ink-reveal" style="--ink-stagger: 0;">
-          <div class="feature-icon" aria-hidden="true">
+      <div class="ink-slide-end">
+        <h2 class="section-title" data-ink-split="section">Every sheet, shaped to your eye.</h2>
+        <p class="section-lead">
+          Configure global defaults once, or override theme, texture, typography, and layout for a
+          single document.
+        </p>
+
+        <ul class="inline-feature-list">
+          <li>
             <svg
-              class="luc-pen"
-              width="22"
-              height="22"
+              class="inline-icon"
+              width="19"
+              height="19"
               viewBox="0 0 24 24"
               fill="none"
               stroke="currentColor"
-              stroke-width="2"
+              stroke-width="1.85"
               stroke-linecap="round"
               stroke-linejoin="round"
-            >
-              <path d="M12 20h9"></path>
-              <path
-                d="M16.376 3.622a1 1 0 0 1 3.002 3.002L7.368 18.635a2 2 0 0 1-.855.506l-2.872.838a.5.5 0 0 1-.62-.62l.838-2.872a2 2 0 0 1 .506-.854z"
-              ></path>
-            </svg>
-          </div>
-          <h3>Distraction-free writing</h3>
-          <p>
-            Built on CodeMirror 6 with Write, Split, and Read modes, optional Compact Mode, and a
-            quiet Focus Mode that fades the chrome.
-          </p>
-        </article>
-        <article class="feature-item ink-reveal" style="--ink-stagger: 1;">
-          <div class="feature-icon" aria-hidden="true">
-            <svg
-              width="22"
-              height="22"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="2"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-            >
-              <path
-                d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"
-              ></path>
-              <circle class="luc-eye-pupil" cx="12" cy="12" r="3"></circle>
-            </svg>
-          </div>
-          <h3>Live Markdown preview</h3>
-          <p>
-            Real-time rendering with Remark, Rehype, GFM tables, task lists, syntax-highlighted code
-            blocks, and strict HTML sanitization.
-          </p>
-        </article>
-        <article class="feature-item ink-reveal" style="--ink-stagger: 2;">
-          <div class="feature-icon" aria-hidden="true">
-            <svg
-              class="luc-type"
-              width="22"
-              height="22"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="2"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-            >
-              <polyline points="4 7 4 4 20 4 20 7"></polyline>
-              <line x1="9" x2="15" y1="20" y2="20"></line>
-              <line x1="12" x2="12" y1="4" y2="20"></line>
-            </svg>
-          </div>
-          <h3>Custom typography</h3>
-          <p>
-            Choose fonts independently for the interface, editor, preview body, headings, and code
-            — or import local TTF, OTF, and WOFF2 files.
-          </p>
-        </article>
-        <article class="feature-item ink-reveal" style="--ink-stagger: 3;">
-          <div class="feature-icon" aria-hidden="true">
-            <svg
-              width="22"
-              height="22"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="2"
-              stroke-linecap="round"
-              stroke-linejoin="round"
+              aria-hidden="true"
             >
               <line x1="21" x2="14" y1="4" y2="4"></line>
               <line x1="10" x2="3" y1="4" y2="4"></line>
@@ -297,224 +350,62 @@ import { BRAND } from '@ink/shared';
               <line x1="8" x2="3" y1="12" y2="12"></line>
               <line x1="21" x2="16" y1="20" y2="20"></line>
               <line x1="12" x2="3" y1="20" y2="20"></line>
-              <line class="luc-knob-a" x1="14" x2="14" y1="2" y2="6"></line>
-              <line class="luc-knob-b" x1="8" x2="8" y1="10" y2="14"></line>
-              <line class="luc-knob-c" x1="16" x2="16" y1="18" y2="22"></line>
+              <line x1="14" x2="14" y1="2" y2="6"></line>
+              <line x1="8" x2="8" y1="10" y2="14"></line>
+              <line x1="16" x2="16" y1="18" y2="22"></line>
             </svg>
-          </div>
-          <h3>Paper customization</h3>
-          <p>
-            Adjust organic paper grain, opacity, ambient desk lighting, margins, page width,
-            shadows, borders, and continuous or paginated layouts.
-          </p>
-        </article>
-        <article class="feature-item ink-reveal" style="--ink-stagger: 4;">
-          <div class="feature-icon" aria-hidden="true">
+            <span>
+              <strong>Paper textures &amp; layout.</strong> Cotton grain, laid paper, dot grid, and
+              ruled sheets with adjustable intensity, margins, and pagination.
+            </span>
+          </li>
+          <li>
             <svg
-              width="22"
-              height="22"
+              class="inline-icon"
+              width="19"
+              height="19"
               viewBox="0 0 24 24"
               fill="none"
               stroke="currentColor"
-              stroke-width="2"
+              stroke-width="1.85"
               stroke-linecap="round"
               stroke-linejoin="round"
+              aria-hidden="true"
             >
               <rect width="18" height="18" x="3" y="3" rx="2" ry="2"></rect>
-              <circle class="luc-img-sun" cx="9" cy="9" r="2"></circle>
-              <path class="luc-img-peak" d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"></path>
+              <circle cx="9" cy="9" r="2"></circle>
+              <path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"></path>
             </svg>
-          </div>
-          <h3>Images and exports</h3>
-          <p>
-            Insert images by file picker, drag-and-drop, clipboard paste, or URL. Export to
-            Markdown, standalone HTML, or clean print PDF.
-          </p>
-        </article>
-        <article class="feature-item ink-reveal" style="--ink-stagger: 5;">
-          <div class="feature-icon" aria-hidden="true">
+            <span>
+              <strong>Images &amp; clean exports.</strong> Drag-and-drop or paste images into a
+              portable folder. Export as Markdown, standalone HTML, or print PDF.
+            </span>
+          </li>
+          <li>
             <svg
-              width="22"
-              height="22"
+              class="inline-icon"
+              width="19"
+              height="19"
               viewBox="0 0 24 24"
               fill="none"
               stroke="currentColor"
-              stroke-width="2"
+              stroke-width="1.85"
               stroke-linecap="round"
               stroke-linejoin="round"
+              aria-hidden="true"
             >
               <path
                 d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"
               ></path>
-              <path class="luc-check" d="m9 12 2 2 4-4"></path>
+              <path d="m9 12 2 2 4-4"></path>
             </svg>
-          </div>
-          <h3>Local-first privacy</h3>
-          <p>
-            No accounts, no telemetry, no analytics, and no automatic uploads. Desktop uses plain
-            files; the browser version stores notes in IndexedDB.
-          </p>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <section class="section" id="customization">
-    <div class="container custom-split">
-      <div class="ink-slide-start">
-        <h2 class="section-title" data-ink-split="section">Every sheet, shaped to your eye.</h2>
-        <p class="section-lead">
-          Configure global defaults once, or override theme, paper texture, typography, and layout
-          for a single document without affecting the rest.
-        </p>
-
-        <div class="paper-demo" aria-label="Interactive paper texture preview">
-          <div class="paper-demo-controls">
-            <div class="paper-demo-group" role="group" aria-label="Paper texture">
-              <button type="button" class="paper-chip" data-paper-texture="none" aria-pressed="false">
-                Plain
-              </button>
-              <button type="button" class="paper-chip" data-paper-texture="grain" aria-pressed="true">
-                Grain
-              </button>
-              <button type="button" class="paper-chip" data-paper-texture="laid" aria-pressed="false">
-                Laid
-              </button>
-              <button type="button" class="paper-chip" data-paper-texture="dots" aria-pressed="false">
-                Dots
-              </button>
-              <button type="button" class="paper-chip" data-paper-texture="ruled" aria-pressed="false">
-                Ruled
-              </button>
-            </div>
-            <div class="paper-demo-tones" role="group" aria-label="Paper tone">
-              <button
-                type="button"
-                class="tone-dot"
-                data-paper-tone="classic-paper"
-                data-paper-scheme="light"
-                aria-label="Classic Paper tone"
-                aria-pressed="true"
-                style="background: #FAF7EF;"
-              ></button>
-              <button
-                type="button"
-                class="tone-dot"
-                data-paper-tone="aged-paper"
-                data-paper-scheme="light"
-                aria-label="Aged Paper tone"
-                aria-pressed="false"
-                style="background: #F0E4CE;"
-              ></button>
-              <button
-                type="button"
-                class="tone-dot"
-                data-paper-tone="ink-dark"
-                data-paper-scheme="dark"
-                aria-label="Ink Dark tone"
-                aria-pressed="false"
-                style="background: #222220;"
-              ></button>
-            </div>
-          </div>
-
-          <div
-            class="paper-sample-wrap"
-            id="paper-demo-scope"
-            data-theme="classic-paper"
-            data-scheme="light"
-          >
-            <div
-              class="paper-sample ink-paper-surface"
-              id="paper-demo-sheet"
-              data-texture="grain"
-            >
-              <p class="paper-sample-eyebrow">Draft · Chapter I</p>
-              <p class="paper-sample-quote">{BRAND.secondaryTagline}</p>
-              <p class="paper-sample-body">
-                Try switching textures and paper tones above — Ink renders every surface locally
-                with lightweight CSS.
-              </p>
-            </div>
-          </div>
-        </div>
-
-        <ul class="spec-list">
-          <li>
-            <svg
-              width="15"
-              height="15"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="1.65"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              aria-hidden="true"
-            >
-              <path d="M20 6 9 17l-5-5"></path>
-            </svg>
-            <span>Organic cotton grain, laid paper, dot grid, and ruled textures</span>
-          </li>
-          <li>
-            <svg
-              width="15"
-              height="15"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="1.65"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              aria-hidden="true"
-            >
-              <path d="M20 6 9 17l-5-5"></path>
-            </svg>
-            <span>Subtle acrylic panels and ambient background — always optional</span>
-          </li>
-          <li>
-            <svg
-              width="15"
-              height="15"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="1.65"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              aria-hidden="true"
-            >
-              <path d="M20 6 9 17l-5-5"></path>
-            </svg>
-            <span>Continuous scrolling or paginated page guides</span>
-          </li>
-          <li>
-            <svg
-              width="15"
-              height="15"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="1.65"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              aria-hidden="true"
-            >
-              <path d="M20 6 9 17l-5-5"></path>
-            </svg>
-            <span>Save, duplicate, rename, import, and export custom themes</span>
+            <span>
+              <strong>Local-first privacy.</strong> No accounts, no telemetry, no analytics, and no
+              automatic uploads.
+            </span>
           </li>
         </ul>
       </div>
-
-      <figure class="shot-frame ink-slide-end">
-        <img
-          src="/screenshots/customization.png"
-          alt="Ink page customization panel open beside a live Markdown preview"
-          width="1280"
-          height="800"
-        />
-      </figure>
     </div>
   </section>
 
@@ -523,167 +414,102 @@ import { BRAND } from '@ink/shared';
       <div class="section-header ink-reveal">
         <h2 class="section-title">Run Ink where you write.</h2>
         <p class="section-lead">
-          Ink 1.0.0 source code is available on GitHub. Prebuilt desktop installers are produced by
-          the repository's release workflow once tagged.
+          Open-source GPL-3.0-only. Download Ink v{BRAND.version} for your platform or run the web
+          build directly from source.
         </p>
       </div>
 
       <div class="download-grid">
         <div class="download-card ink-reveal" style="--ink-stagger: 0;">
           <div class="download-platform">
-            <span class="download-icon" aria-hidden="true">
-              <svg
-                width="19"
-                height="19"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="1.65"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-              >
-                <circle cx="12" cy="12" r="10"></circle>
-                <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"></path>
-                <path d="M2 12h20"></path>
-              </svg>
-            </span>
-            <h3>Web Application</h3>
-          </div>
-          <p>
-            Run the full local-first editor directly in your browser using IndexedDB offline
-            storage.
-          </p>
-          <span class="download-meta">npm run build:app</span>
-          <a
-            href={`${BRAND.repoUrl}#running-locally`}
-            target="_blank"
-            rel="noopener noreferrer"
-            class="btn btn-anim-right"
-          >
-            <span>View setup</span>
             <svg
-              width="14"
-              height="14"
+              class="inline-icon"
+              width="20"
+              height="20"
               viewBox="0 0 24 24"
               fill="none"
               stroke="currentColor"
-              stroke-width="1.65"
+              stroke-width="1.85"
               stroke-linecap="round"
               stroke-linejoin="round"
               aria-hidden="true"
             >
-              <path d="M7 7h10v10"></path>
-              <path d="M7 17 17 7"></path>
+              <circle cx="12" cy="12" r="10"></circle>
+              <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"></path>
+              <path d="M2 12h20"></path>
             </svg>
+            <h3>Web</h3>
+          </div>
+          <p>Run the full local-first editor in your browser with offline IndexedDB storage.</p>
+          <a href={`${BRAND.repoUrl}#running-locally`} target="_blank" rel="noopener noreferrer" class="btn">
+            <span>View setup</span>
           </a>
         </div>
 
         <div class="download-card ink-reveal" style="--ink-stagger: 1;">
           <div class="download-platform">
-            <span class="download-icon" aria-hidden="true">
-              <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor">
-                <path
-                  d="M3 5.5 10.8 4.4v7.1H3V5.5Zm8.9-1.3L21 2.9v8.6h-9.1V4.2ZM3 12.6h7.8v7L3 18.5v-5.9Zm8.9 0H21v8.5l-9.1-1.3v-7.2Z"
-                ></path>
-              </svg>
-            </span>
-            <h3>Windows</h3>
-          </div>
-          <p>
-            Tauri 2 desktop package (NSIS installer). Build locally with Rust and MSVC tools or via
-            GitHub Actions.
-          </p>
-          <span class="download-meta">Prebuilt release: pending tag</span>
-          <a href="/docs/building-from-source/" class="btn btn-anim-right">
             <svg
-              width="14"
-              height="14"
+              class="inline-icon-os"
+              width="20"
+              height="20"
               viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="1.65"
-              stroke-linecap="round"
-              stroke-linejoin="round"
+              fill="currentColor"
               aria-hidden="true"
             >
               <path
-                d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H19a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H6.5a1 1 0 0 1 0-5H20"
+                d="M3 5.5 10.8 4.4v7.1H3V5.5Zm8.9-1.3L21 2.9v8.6h-9.1V4.2ZM3 12.6h7.8v7L3 18.5v-5.9Zm8.9 0H21v8.5l-9.1-1.3v-7.2Z"
               ></path>
             </svg>
-            <span>Build guide</span>
+            <h3>Windows</h3>
+          </div>
+          <p>Tauri 2 desktop installers (.exe NSIS &amp; .msi) for Windows 10/11.</p>
+          <a href={releaseUrl} target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+            <span>Download v{BRAND.version}</span>
           </a>
         </div>
 
         <div class="download-card ink-reveal" style="--ink-stagger: 2;">
           <div class="download-platform">
-            <span class="download-icon" aria-hidden="true">
-              <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor">
-                <path
-                  d="M16.36 12.67c-.02-2.2 1.8-3.26 1.88-3.31-1.03-1.5-2.62-1.7-3.19-1.73-1.35-.14-2.64.8-3.33.8-.68 0-1.74-.78-2.86-.76-1.47.02-2.83.86-3.59 2.18-1.54 2.66-.39 6.6 1.1 8.76.73 1.06 1.6 2.24 2.75 2.2 1.1-.04 1.52-.71 2.85-.71 1.33 0 1.71.71 2.87.69 1.19-.02 1.94-1.07 2.66-2.14.84-1.22 1.18-2.41 1.2-2.47-.03-.01-2.32-.89-2.34-3.51ZM14.17 6.23c.61-.74 1.02-1.76.91-2.79-.88.04-1.94.59-2.57 1.32-.56.65-1.06 1.69-.93 2.69.98.08 1.98-.49 2.59-1.22Z"
-                ></path>
-              </svg>
-            </span>
-            <h3>macOS</h3>
-          </div>
-          <p>
-            Tauri 2 desktop bundle (DMG / .app). Requires macOS runner with Xcode Command Line Tools
-            to package.
-          </p>
-          <span class="download-meta">Prebuilt release: pending tag</span>
-          <a href="/docs/building-from-source/" class="btn btn-anim-right">
             <svg
-              width="14"
-              height="14"
+              class="inline-icon-os"
+              width="20"
+              height="20"
               viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="1.65"
-              stroke-linecap="round"
-              stroke-linejoin="round"
+              fill="currentColor"
               aria-hidden="true"
             >
               <path
-                d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H19a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H6.5a1 1 0 0 1 0-5H20"
+                d="M16.36 12.67c-.02-2.2 1.8-3.26 1.88-3.31-1.03-1.5-2.62-1.7-3.19-1.73-1.35-.14-2.64.8-3.33.8-.68 0-1.74-.78-2.86-.76-1.47.02-2.83.86-3.59 2.18-1.54 2.66-.39 6.6 1.1 8.76.73 1.06 1.6 2.24 2.75 2.2 1.1-.04 1.52-.71 2.85-.71 1.33 0 1.71.71 2.87.69 1.19-.02 1.94-1.07 2.66-2.14.84-1.22 1.18-2.41 1.2-2.47-.03-.01-2.32-.89-2.34-3.51ZM14.17 6.23c.61-.74 1.02-1.76.91-2.79-.88.04-1.94.59-2.57 1.32-.56.65-1.06 1.69-.93 2.69.98.08 1.98-.49 2.59-1.22Z"
               ></path>
             </svg>
-            <span>Build guide</span>
+            <h3>macOS</h3>
+          </div>
+          <p>Tauri 2 desktop bundle (.dmg &amp; .app) for Apple Silicon &amp; macOS.</p>
+          <a href={releaseUrl} target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+            <span>Download v{BRAND.version}</span>
           </a>
         </div>
 
         <div class="download-card ink-reveal" style="--ink-stagger: 3;">
           <div class="download-platform">
-            <span class="download-icon" aria-hidden="true">
-              <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor">
-                <path
-                  fill-rule="evenodd"
-                  d="M12 1.8c-2.05 0-3.35 1.55-3.35 4.1 0 .95.12 1.75.05 2.2-.38.68-1.52 1.82-2.55 3.35-1.15 1.7-1.9 3.2-1.8 4.45.05.62.45 1.1.95 1.05.38-.04.65-.32.8-.72.06.75.26 1.55.66 2.25-.42.16-.82.41-1.15.72-.48.46-.71 1.03-.42 1.58.28.53 1.03.82 2.15.82 1.38 0 2.72-.38 3.62-.98.35.06.7.09 1.04.09s.69-.03 1.04-.09c.9.6 2.24.98 3.62.98 1.12 0 1.87-.29 2.15-.82.29-.55.06-1.12-.42-1.58-.33-.31-.73-.56-1.15-.72.4-.7.6-1.5.66-2.25.15.4.42.68.8.72.5.05.9-.43.95-1.05.1-1.25-.65-2.75-1.8-4.45-1.03-1.53-2.17-2.67-2.55-3.35-.07-.45.05-1.25.05-2.2 0-2.55-1.3-4.1-3.35-4.1Zm-1.2 3.55a.62.62 0 1 1 0 1.24.62.62 0 0 1 0-1.24Zm2.4 0a.62.62 0 1 1 0 1.24.62.62 0 0 1 0-1.24ZM12 7.15c-.82 0-1.55.34-1.55.78 0 .5.72 1.02 1.55 1.02s1.55-.52 1.55-1.02c0-.44-.73-.78-1.55-.78Zm0 2.9c2.02 0 3.45 2.15 3.45 5.1 0 2.15-1.12 3.7-3.45 3.7s-3.45-1.55-3.45-3.7c0-2.95 1.43-5.1 3.45-5.1Z"
-                ></path>
-              </svg>
-            </span>
-            <h3>Linux</h3>
-          </div>
-          <p>
-            Tauri 2 desktop packages (.deb / AppImage). Requires WebKitGTK development libraries to
-            compile.
-          </p>
-          <span class="download-meta">Prebuilt release: pending tag</span>
-          <a href="/docs/building-from-source/" class="btn btn-anim-right">
             <svg
-              width="14"
-              height="14"
+              class="inline-icon-os"
+              width="20"
+              height="20"
               viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="1.65"
-              stroke-linecap="round"
-              stroke-linejoin="round"
+              fill="currentColor"
               aria-hidden="true"
             >
               <path
-                d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H19a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H6.5a1 1 0 0 1 0-5H20"
+                fill-rule="evenodd"
+                d="M12 1.8c-2.05 0-3.35 1.55-3.35 4.1 0 .95.12 1.75.05 2.2-.38.68-1.52 1.82-2.55 3.35-1.15 1.7-1.9 3.2-1.8 4.45.05.62.45 1.1.95 1.05.38-.04.65-.32.8-.72.06.75.26 1.55.66 2.25-.42.16-.82.41-1.15.72-.48.46-.71 1.03-.42 1.58.28.53 1.03.82 2.15.82 1.38 0 2.72-.38 3.62-.98.35.06.7.09 1.04.09s.69-.03 1.04-.09c.9.6 2.24.98 3.62.98 1.12 0 1.87-.29 2.15-.82.29-.55.06-1.12-.42-1.58-.33-.31-.73-.56-1.15-.72.4-.7.6-1.5.66-2.25.15.4.42.68.8.72.5.05.9-.43.95-1.05.1-1.25-.65-2.75-1.8-4.45-1.03-1.53-2.17-2.67-2.55-3.35-.07-.45.05-1.25.05-2.2 0-2.55-1.3-4.1-3.35-4.1Zm-1.2 3.55a.62.62 0 1 1 0 1.24.62.62 0 0 1 0-1.24Zm2.4 0a.62.62 0 1 1 0 1.24.62.62 0 0 1 0-1.24ZM12 7.15c-.82 0-1.55.34-1.55.78 0 .5.72 1.02 1.55 1.02s1.55-.52 1.55-1.02c0-.44-.73-.78-1.55-.78Zm0 2.9c2.02 0 3.45 2.15 3.45 5.1 0 2.15-1.12 3.7-3.45 3.7s-3.45-1.55-3.45-3.7c0-2.95 1.43-5.1 3.45-5.1Z"
               ></path>
             </svg>
-            <span>Build guide</span>
+            <h3>Linux</h3>
+          </div>
+          <p>Tauri 2 packages (.deb &amp; .AppImage) for modern Linux desktops.</p>
+          <a href={releaseUrl} target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+            <span>Download v{BRAND.version}</span>
           </a>
         </div>
       </div>
@@ -691,14 +517,84 @@ import { BRAND } from '@ink/shared';
   </section>
 
   <script is:inline>
-    // 1. Sliding active indicator & cross-fade gallery tabs
     (function () {
+      const root = document.documentElement;
+      const reduceMq = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+      // Helper for smooth image cross-fades with cancellation token
+      function createImageSwapper(imgEl) {
+        let timer = null;
+        let token = 0;
+        return (nextSrc, nextAlt) => {
+          if (!imgEl || !nextSrc || imgEl.getAttribute('src') === nextSrc) return;
+          const myToken = ++token;
+          if (timer) clearTimeout(timer);
+          const apply = () => {
+            if (myToken !== token) return;
+            const done = () => {
+              if (myToken === token) imgEl.classList.remove('is-swapping');
+            };
+            imgEl.onload = done;
+            imgEl.onerror = done;
+            imgEl.setAttribute('src', nextSrc);
+            imgEl.setAttribute('alt', nextAlt);
+            if (imgEl.complete) done();
+          };
+          if (reduceMq.matches) {
+            apply();
+          } else {
+            imgEl.classList.add('is-swapping');
+            timer = setTimeout(apply, 115);
+          }
+        };
+      }
+
+      // 1. Vertical Obsidian-style sliding feature tabs
+      const vList = document.getElementById('feature-tabs');
+      const vGlider = vList?.querySelector('.vtab-glider');
+      const vTabs = vList ? Array.from(vList.querySelectorAll('.vtab-item')) : [];
+      const swapFeatureImg = createImageSwapper(document.getElementById('feature-image'));
+
+      function moveVGlider(target, instant = false) {
+        if (!vList || !vGlider || !target) return;
+        const y = target.offsetTop;
+        const h = target.offsetHeight;
+        if (instant || reduceMq.matches) vGlider.classList.add('is-instant');
+        else vGlider.classList.remove('is-instant');
+        vGlider.style.transform = `translate3d(0, ${y}px, 0)`;
+        vGlider.style.height = `${h}px`;
+        vList.setAttribute('data-glider-ready', 'true');
+        if (instant) {
+          void vGlider.offsetWidth;
+          vGlider.classList.remove('is-instant');
+        }
+      }
+
+      const initVTab = vTabs.find((t) => t.getAttribute('aria-selected') === 'true') || vTabs[0];
+      if (initVTab) {
+        moveVGlider(initVTab, true);
+        if (document.fonts && document.fonts.ready) {
+          document.fonts.ready.then(() => {
+            const cur = vTabs.find((t) => t.getAttribute('aria-selected') === 'true') || vTabs[0];
+            moveVGlider(cur, true);
+          });
+        }
+      }
+
+      vTabs.forEach((tab) => {
+        tab.addEventListener('click', () => {
+          vTabs.forEach((t) => t.setAttribute('aria-selected', 'false'));
+          tab.setAttribute('aria-selected', 'true');
+          moveVGlider(tab, false);
+          swapFeatureImg(tab.getAttribute('data-shot'), tab.getAttribute('data-alt') || '');
+        });
+      });
+
+      // 2. Horizontal gallery tabs with sliding glider
       const tabGroup = document.getElementById('gallery-tabs');
       const glider = tabGroup?.querySelector('.tab-glider');
       const tabs = tabGroup ? Array.from(tabGroup.querySelectorAll('.theme-tab')) : [];
-      const img = document.getElementById('gallery-image');
-      let swapTimer = null;
-      let swapToken = 0;
+      const swapGalleryImg = createImageSwapper(document.getElementById('gallery-image'));
 
       function moveGlider(target, instant = false) {
         if (!tabGroup || !glider || !target) return;
@@ -706,125 +602,96 @@ import { BRAND } from '@ink/shared';
         const y = target.offsetTop;
         const w = target.offsetWidth;
         const h = target.offsetHeight;
-        if (instant) glider.classList.add('is-instant');
-        glider.style.width = w + 'px';
-        glider.style.height = h + 'px';
+        if (instant || reduceMq.matches) glider.classList.add('is-instant');
+        else glider.classList.remove('is-instant');
         glider.style.transform = `translate3d(${x}px, ${y}px, 0)`;
+        glider.style.width = `${w}px`;
+        glider.style.height = `${h}px`;
+        tabGroup.setAttribute('data-glider-ready', 'true');
         if (instant) {
-          // Force style commit before re-enabling transition
           void glider.offsetWidth;
           glider.classList.remove('is-instant');
         }
       }
 
-      const activeTab = () =>
-        tabs.find((t) => t.getAttribute('aria-pressed') === 'true') || tabs[0];
-
-      if (tabGroup && glider && tabs.length > 0) {
-        requestAnimationFrame(() => {
-          moveGlider(activeTab(), true);
-          tabGroup.setAttribute('data-glider-ready', 'true');
-        });
-        document.fonts?.ready?.then(() => moveGlider(activeTab(), true));
-        if (typeof ResizeObserver === 'function') {
-          const ro = new ResizeObserver(() => moveGlider(activeTab(), true));
-          ro.observe(tabGroup);
-        } else {
-          window.addEventListener('resize', () => moveGlider(activeTab(), true));
+      const initialTab = tabs.find((t) => t.getAttribute('aria-pressed') === 'true') || tabs[0];
+      if (initialTab) {
+        moveGlider(initialTab, true);
+        if (document.fonts && document.fonts.ready) {
+          document.fonts.ready.then(() => {
+            const current = tabs.find((t) => t.getAttribute('aria-pressed') === 'true') || tabs[0];
+            moveGlider(current, true);
+          });
         }
       }
 
       tabs.forEach((tab) => {
         tab.addEventListener('click', () => {
-          const nextSrc = tab.getAttribute('data-shot') || '';
-          const nextAlt = tab.getAttribute('data-alt') || '';
-          const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
           tabs.forEach((t) => t.setAttribute('aria-pressed', 'false'));
           tab.setAttribute('aria-pressed', 'true');
-          moveGlider(tab, reduceMotion);
-
-          if (!img || img.getAttribute('src') === nextSrc) return;
-
-          const token = ++swapToken;
-          if (swapTimer) clearTimeout(swapTimer);
-          const applySwap = () => {
-            if (token !== swapToken) return;
-            const finish = () => {
-              if (token === swapToken) img.classList.remove('is-swapping');
-            };
-            img.onload = finish;
-            img.onerror = finish;
-            img.setAttribute('src', nextSrc);
-            img.setAttribute('alt', nextAlt);
-            if (img.complete) finish();
-          };
-
-          if (reduceMotion) {
-            applySwap();
-          } else {
-            img.classList.add('is-swapping');
-            swapTimer = setTimeout(applySwap, 140);
-          }
+          moveGlider(tab, false);
+          swapGalleryImg(tab.getAttribute('data-shot'), tab.getAttribute('data-alt') || '');
         });
       });
-    })();
 
-    // 2. Subtle interactive paper texture & tone demo
-    (function () {
-      const sheet = document.getElementById('paper-demo-sheet');
-      const scope = document.getElementById('paper-demo-scope');
-      const textureBtns = document.querySelectorAll('[data-paper-texture]');
-      const toneBtns = document.querySelectorAll('[data-paper-tone]');
+      window.addEventListener('resize', () => {
+        const curV = vTabs.find((t) => t.getAttribute('aria-selected') === 'true');
+        if (curV) moveVGlider(curV, true);
+        const curH = tabs.find((t) => t.getAttribute('aria-pressed') === 'true');
+        if (curH) moveGlider(curH, true);
+      });
 
-      textureBtns.forEach((btn) => {
+      // 3. Interactive paper texture & tone sample
+      const paperScope = document.getElementById('paper-demo-scope');
+      const paperSheet = document.getElementById('paper-demo-sheet');
+      const textureButtons = Array.from(document.querySelectorAll('[data-paper-texture]'));
+      const toneButtons = Array.from(document.querySelectorAll('[data-paper-theme]'));
+
+      textureButtons.forEach((btn) => {
         btn.addEventListener('click', () => {
-          const next = btn.getAttribute('data-paper-texture');
-          if (!sheet || !next) return;
-          textureBtns.forEach((b) => b.setAttribute('aria-pressed', 'false'));
+          const tex = btn.getAttribute('data-paper-texture') || 'none';
+          textureButtons.forEach((b) => b.setAttribute('aria-pressed', 'false'));
           btn.setAttribute('aria-pressed', 'true');
-          sheet.setAttribute('data-texture', next);
+          paperSheet?.setAttribute('data-texture', tex);
         });
       });
 
-      toneBtns.forEach((btn) => {
+      toneButtons.forEach((btn) => {
         btn.addEventListener('click', () => {
-          const nextTheme = btn.getAttribute('data-paper-tone');
-          const nextScheme = btn.getAttribute('data-paper-scheme') || 'light';
-          if (!scope || !nextTheme) return;
-          toneBtns.forEach((b) => b.setAttribute('aria-pressed', 'false'));
+          const theme = btn.getAttribute('data-paper-theme') || 'classic-paper';
+          const scheme = btn.getAttribute('data-paper-scheme') || 'light';
+          toneButtons.forEach((b) => b.setAttribute('aria-pressed', 'false'));
           btn.setAttribute('aria-pressed', 'true');
-          scope.setAttribute('data-theme', nextTheme);
-          scope.setAttribute('data-scheme', nextScheme);
+          paperScope?.setAttribute('data-theme', theme);
+          paperScope?.setAttribute('data-scheme', scheme);
         });
       });
-    })();
 
-    // 3. Motion Design System — word-based split + single-shot IntersectionObserver
-    (function () {
-      const root = document.documentElement;
-      const reduceMq = window.matchMedia('(prefers-reduced-motion: reduce)');
-      const motionEnabled = root.classList.contains('ink-motion-ready') && !reduceMq.matches;
+      // 4. Word-based Text Split Animation (hero tagline + major headings only)
+      const motionEnabled = !reduceMq.matches && root.classList.contains('ink-motion-ready');
 
       function splitIntoWords(el) {
-        if (el.getAttribute('data-ink-split-done') === 'true') return;
-        const raw = (el.textContent || '').trim();
+        if (el.dataset.splitDone === 'true') return;
+        const raw = (el.textContent || '').trim().replace(/\s+/g, ' ');
         if (!raw) return;
-        const words = raw.split(/\s+/);
-        el.textContent = '';
-        words.forEach((word, i) => {
+        el.dataset.splitDone = 'true';
+        el.setAttribute('aria-label', raw);
+        const words = raw.split(' ');
+        const frag = document.createDocumentFragment();
+        words.forEach((word, index) => {
           const mask = document.createElement('span');
           mask.className = 'ink-word-mask';
+          mask.setAttribute('aria-hidden', 'true');
           const inner = document.createElement('span');
           inner.className = 'ink-word';
-          inner.style.setProperty('--ink-word-index', String(i));
+          inner.style.setProperty('--ink-word-index', String(index));
           inner.textContent = word;
           mask.appendChild(inner);
-          el.appendChild(mask);
-          if (i < words.length - 1) {
-            el.appendChild(document.createTextNode(' '));
-          }
+          frag.appendChild(mask);
+          if (index < words.length - 1) frag.appendChild(document.createTextNode(' '));
         });
-        el.setAttribute('data-ink-split-done', 'true');
+        el.textContent = '';
+        el.appendChild(frag);
       }
 
       const revealTargets = Array.from(
@@ -847,11 +714,8 @@ import { BRAND } from '@ink/shared';
 
       heroSplits.forEach(splitIntoWords);
       sectionSplits.forEach(splitIntoWords);
-
-      // Kick off hero animations cleanly on the next frame
       requestAnimationFrame(() => {
         heroSplits.forEach((el) => el.classList.add('is-in-view'));
-        document.querySelectorAll('.ink-hero-fade').forEach((el) => el.classList.add('is-in-view'));
       });
 
       const io = new IntersectionObserver(
@@ -862,14 +726,10 @@ import { BRAND } from '@ink/shared';
             io.unobserve(entry.target);
           });
         },
-        {
-          rootMargin: '0px 0px -6% 0px',
-          threshold: 0.08,
-        }
+        { threshold: 0.08, rootMargin: '0px 0px -30px 0px' }
       );
 
-      const allObserved = [...revealTargets, ...sectionSplits];
-      allObserved.forEach((el) => {
+      [...revealTargets, ...sectionSplits].forEach((el) => {
         const rect = el.getBoundingClientRect();
         if (rect.top < window.innerHeight * 0.96) {
           requestAnimationFrame(() => el.classList.add('is-in-view'));

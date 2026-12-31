@@ -5,6 +5,7 @@ export default [
     ignores: [
       '**/node_modules/**',
       '**/dist/**',
+      'dist-pages/**',
       '**/.astro/**',
       '**/build/**',
       'apps/desktop/src-tauri/target/**',

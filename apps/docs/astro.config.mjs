@@ -3,7 +3,8 @@ import starlight from '@astrojs/starlight';
 
 export default defineConfig({
   output: 'static',
-  site: 'https://fut0r.github.io',
+  site: 'https://ink.arabdev.site',
+  base: '/docs',
   integrations: [
     starlight({
       title: 'Ink.',

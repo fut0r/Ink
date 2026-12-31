@@ -23,6 +23,7 @@
     "build:desktop": "npm --workspace=@ink/desktop run build",
     "build:website": "npm --workspace=@ink/website run build",
     "build:docs": "npm --workspace=@ink/docs run build",
+    "build:pages": "node scripts/build-pages.mjs",
     "test": "vitest run",
     "test:watch": "vitest",
     "lint": "eslint .",
